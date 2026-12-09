@@ -16,6 +16,8 @@
 
 [Inference rules for known tasks](known-task-inference-rules.md) gives all three seeds on test and validation for the D4 full-label check and D1 and D2 averaging.
 
+[Task-level test scores](task-level-test-scores.md) gives every scored test task with participant coverage, the uniform and prior references and the scores of EEGJev and all baselines.
+
 | File | Contents |
 | --- | --- |
 | [Fixed-option scores by source and seed](source-data/fixed-options-by-source.csv) | The original Supplementary Table 17. Each split has 13 sources and one source-mean row, with separate attribute selection and answer balanced accuracy. |
