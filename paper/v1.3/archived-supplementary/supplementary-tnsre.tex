@@ -1,0 +1,47 @@
+\suppnote{Single-attribute scores of all models}
+\label{app:d1-all}
+Supplementary Table~\ref{tab:d1} gives the D1 scores of every model on the tasks it covers. It was Extended Data Table~1
+in the earlier version of this manuscript. Its intervals resample tasks within sources. Table~I of the main text gives
+the corresponding intervals that resample sources and participants.
+
+\begin{table}[!htbp]
+\centering
+\caption{D1 source-balanced mean balanced accuracy (\%), seed means, each model over the tasks it covers. Differences
+to EEGNet are paired over the Tasks column on common rows, with 95\% intervals from a bootstrap over tasks within
+sources. LaBraM has no models for chbmit, hbn and sleep, NeuroLM no input for hbn and sleep, and LEAF no predictions
+for chbmit, deprest, hbn, mom and sleep. The averaged row sums the log-probabilities of EEGJev and the ordinary classifier with equal weights. Validation is used for model selection where applicable.
+Shading shows BA on all 109 tasks. Bold marks the highest BA within each split.}
+\label{tab:d1}
+\setlength{\tabcolsep}{3pt}
+\EEGJevTableFont
+\begin{tabular}{@{}J{121pt}rrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Test} & \multicolumn{2}{c}{Validation} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\EEGJevTableHead \textbf{Model} & \textbf{Tasks} & \textbf{BA} & \textbf{minus EEGNet} & \textbf{BA} & \textbf{minus EEGNet} \\
+\midrule
+% >>> GENERATED tab:d1 (results/paper_v13_20261120/gen_tables_v13.py)
+\EEGJevTableGroup{6}{Models trained on EEGJev-Bench}
+EEGNet, one model per task & 109 & \EEGJevTableScore{25}{64.5} &  & \EEGJevTableScore{25}{66.4} &  \\
+EEGJev & 109 & \EEGJevTableScore{25}{63.8} & $-0.7$ ($-2.0$, $+0.6$) & \EEGJevTableScore{25}{64.4} & $-2.0$ ($-3.2$, $-0.8$) \\
+Ordinary classifier & 109 & \EEGJevTableScore{25}{64.2} & $-0.4$ ($-1.5$, $+0.7$) & \EEGJevTableScore{25}{64.9} & $-1.5$ ($-2.5$, $-0.5$) \\
+EEGJev and ordinary, averaged & 109 & \EEGJevTableScore{25}{\textbf{65.2}} & $+0.7$ ($-0.5$, $+1.9$) & \EEGJevTableScore{25}{65.9} & $-0.5$ ($-1.5$, $+0.6$) \\
+LaBraM, one model per task & 96 & 64.3 & $-1.4$ ($-2.6$, $-0.1$) & 65.7 & $-2.6$ ($-3.7$, $-1.6$) \\
+NeuroLM, instruction-tuned & 99 & 58.6 & $-6.5$ ($-8.2$, $-5.0$) & 58.9 & $-8.8$ ($-10.5$, $-7.2$) \\
+\EEGJevTableGroup{6}{Models with fixed weights}
+METIS, fixed weights & 109 & \EEGJevTableScore{19}{43.5} & $-21.0$ ($-23.3$, $-18.6$) & \EEGJevTableScore{18}{43.1} & $-23.3$ ($-25.3$, $-21.2$) \\
+LEAF, level 0 & 87 & 44.8 & $-18.7$ ($-21.2$, $-16.2$) & 44.8 & $-21.4$ ($-23.6$, $-19.1$) \\
+LEAF, level 1 & 87 & 45.0 & $-18.6$ ($-21.1$, $-16.2$) & 45.3 & $-20.9$ ($-23.2$, $-18.5$) \\
+LEAF, level 2 & 87 & 44.8 & $-18.7$ ($-21.2$, $-16.3$) & 45.5 & $-20.7$ ($-23.1$, $-18.4$) \\
+\midrule
+\EEGJevTableGroup{6}{Per-source encoders}
+EEGJev, per-source encoders & 109 & \EEGJevTableScore{25}{64.1} & $-0.5$ ($-1.5$, $+0.6$) & \EEGJevTableScore{25}{65.3} & $-1.2$ ($-2.1$, $-0.2$) \\
+Ordinary, per-source encoders & 109 & \EEGJevTableScore{25}{64.7} & $+0.2$ ($-0.7$, $+1.2$) & \EEGJevTableScore{25}{\textbf{66.9}} & $+0.5$ ($-0.8$, $+1.7$) \\
+% <<< GENERATED tab:d1
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\input{supplementary-sensitivity.tex}
+

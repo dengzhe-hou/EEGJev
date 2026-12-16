@@ -1,0 +1,516 @@
+\begingroup
+\linespread{0.95}\selectfont
+\newcounter{suppnote}
+\makeatletter
+\newcommand{\EEGJevSupplementaryHeading}{%
+  \@startsection{section}{1}{\z@}{-8pt plus -2pt minus -1pt}{5pt}{\sectionfont}}
+\makeatother
+\newcommand{\suppnote}[1]{%
+  \refstepcounter{suppnote}%
+  \EEGJevSupplementaryHeading*{Supplementary Note \thesuppnote. #1}%
+  \addcontentsline{toc}{subsection}{Note \thesuppnote. #1}}
+\setcounter{table}{0}
+\renewcommand{\tablename}{Supplementary Table}
+\renewcommand{\theHtable}{supplementary.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\figurename}{Supplementary Figure}
+\renewcommand{\theHfigure}{supplementary.\arabic{figure}}
+
+\suppnote{Sources and windows}
+\label{app:bench-sources}
+
+Table~\ref{tab:bench-sources} lists the 19 sources of data version v1.3. Twelve of them are sources of the
+Unified\_EQA part of UniEQA, whose published question inventory lists 13 sources. We excluded tdcs because its release~\cite{mensah2025tdcsds} describes the hand-muscle recordings as EMG,
+although the channel tables mark them as EEG. UniEQA does not publish
+its segmentation code, so we inferred what each segment is from segment durations, segment order and the original
+event files, and we located every segment in its original recording. The exo files come from OpenNeuro ds006940,
+which OpenNeuro has since removed as a duplicate of ds007788. We cite ds007788. The seven added sources are read
+from their original releases with segments that we defined from the documented event codes.
+
+\begingroup
+\EEGJevCompactTableFont
+\setlength{\tabcolsep}{1.4pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\begin{longtable}{@{}lJ{88pt}J{106pt}rrr@{}}
+\caption{Sources of EEGJev-Bench (data version v1.3). Accession numbers refer to OpenNeuro unless another archive is
+named. Ch.\ is the number of EEG channels used, in the native montage of each source. For chbmit these are 18 of the
+bipolar derivations in the files. Two CHB-MIT recording cases belong to one person and both are in training.
+Persons and windows are given as train / validation / test, and windows count all
+lengths of 1, 2 and 4\,s. Dementia and photo record the same persons. The bciciv and is sources have no test persons,
+and their validation part is split by segment. The seven added sources (cogbci, deprest, dortmund, erpcore, hbn,
+lemon, vwm) are named by their archive identifiers. At the request of the vrnf dataset authors, we also cite
+MNE-BIDS~\cite{appelhoff2019mnebids}.}
+\label{tab:bench-sources}\\
+\toprule
+\EEGJevTableHead \textbf{Key} & \textbf{Original dataset} & \textbf{Attributes asked} & \textbf{Ch.} & \textbf{Persons} & \textbf{Windows} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{6}
+\toprule
+\EEGJevTableHead \textbf{Key} & \textbf{Original dataset} & \textbf{Attributes asked} & \textbf{Ch.} & \textbf{Persons} & \textbf{Windows} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\endlastfoot
+% >>> GENERATED tab:bench-sources (results/paper_v13_20261120/gen_tables_v13.py)
+asym & EEG-Asymmetries, ds007172~\cite{reinke2026asymmetries,reinke2026asymds} & task, emotion, face gender, face race, word category, response hand, eyes & 32 & 82 / 14 / 3 & 68,065 / 11,623 / 2,492 \\
+bciciv & BCI Competition IV, set 1~\cite{blankertz2007bbci,bciiv2012} & training material only (imagined movement) & 59 & 3 / seg. / 0 & 3,570 / 630 / 0 \\
+chbmit & CHB-MIT~\cite{shoeb2009thesis,guttag2010chbmit,pollard2026physionet} & seizure or pre-seizure & 18 & 18 / 3 / 2 & 6,929 / 623 / 1,284 \\
+cogbci & COG-BCI, Zenodo 7413650~\cite{hinss2023cogbci,hinss2022cogbcids} & task, eyes, n-back load, n-back target, MATB level, flanker congruency, response outcome & 62 & 21 / 4 / 4 & 96,222 / 18,327 / 18,313 \\
+dementia & AD/FTD rest EEG, ds004504~\cite{miltiadous2023dataset,miltiadous2023dicenet,miltiadous2024dementiads} & diagnosis, gender, and MMSE in D3 & 19 & 66 / 12 / 10 & 39,049 / 6,785 / 5,546 \\
+deprest & EEG: Depression rest, ds003478~\cite{cavanagh2019depression,cavanagh2021deprestds} & eyes, gender & 62 & 88 / 16 / 18 & 16,775 / 3,074 / 3,460 \\
+dortmund & Dortmund Vital Study, ds005385~\cite{gajewski2022dortmund,getzmann2024dortmund,wascher2025dortmundds} & eyes, gender, session part, and age in D3 & 64 & 439 / 78 / 91 & 56,340 / 10,176 / 11,808 \\
+erpcore & ERP CORE, OSF 9f5w7~\cite{kappenman2021erpcore,luck2020erpcoreds} & task, stimulus category, scrambling, oddball target, arrow direction, congruency, search side, word relation, response outcome, gender & 30 & 29 / 5 / 6 & 39,440 / 6,800 / 8,159 \\
+exo & Exoskeleton, ds007788~\cite{sarkar2026exo,sarkar2026exods} & exoskeleton state, transition & 60 & 5 / 1 / 1 & 60,891 / 9,082 / 11,942 \\
+gal & WAY-EEG-GAL~\cite{luciw2014wayeeggal,luciw2020wayeeggalds} & weight, friction & 32 & 9 / 2 / 1 & 6,364 / 1,444 / 712 \\
+hbn & HBN-EEG, Release 1~\cite{alexander2017hbn,shirazi2024hbneeg,shirazi2025hbnr1ds} & task, eyes, foreground contrast, and age in D3 & 120 & 99 / 17 / 20 & 53,123 / 7,452 / 10,328 \\
+is & Inner speech, ds006033~\cite{simistira2025innerspeech,simistira2025innerspeechds} & training material only (word, task or rest) & 63 & 3 / seg. / 0 & 3,157 / 390 / 0 \\
+lemon & MPI-LEMON, preprocessed EEG~\cite{babayan2019lemon,babayan2018lemonds} & eyes, and age in D3 & 17 & 147 / 26 / 30 & 59,838 / 10,519 / 12,197 \\
+mom & Object monitoring, ds006768~\cite{lowe2026lapses,lowe2025momds} & trial type, task relevance & 64 & 24 / 4 / 2 & 67,962 / 11,197 / 5,599 \\
+photo & AD/FTD photic, ds006036~\cite{ntetska2025photo,ntetska2026photods} & stimulation or rest, eyes & 19 & 66 / 12 / 10 & 7,142 / 1,186 / 1,031 \\
+sleep & Sleep-EDF Expanded~\cite{kemp2000sleep,sleepedfx2018,pollard2026physionet} & sleep stage & 2 & 82 / 15 / 3 & 101,406 / 16,566 / 3,840 \\
+surprise & Surprise, ds006394~\cite{leong2026surprise,leong2025surpriseds} & trial type, task variant & 16 & 26 / 5 / 2 & 13,230 / 2,067 / 888 \\
+vrnf & VR neurofeedback, ds006839~\cite{aguilargonzales2026alpha,aguilargonzales2025vrnfds} & feedback valence, task or rest, eyes & 29 & 29 / 5 / 2 & 9,951 / 1,711 / 687 \\
+vwm & Verbal working memory, ds003655~\cite{pavlov2020vwm,pavlov2021vwmcodes,pavlov2023vwmds} & trial phase, gender & 19 & 113 / 20 / 23 & 94,734 / 16,764 / 19,285 \\
+\midrule
+\textbf{Total} & & & & & 804,188 / 136,416 / 117,571 \\
+% <<< GENERATED tab:bench-sources
+\bottomrule
+\end{longtable}
+\endgroup
+
+Windows follow what a label refers to in time. Event labels describe a stimulus, a cue or a trial condition that
+starts with the segment. Such a segment gives one window from its start. State and person labels, such as eye state,
+sleep stage, seizure or diagnosis, give non-overlapping windows, at most eight per segment, so that long recordings do
+not dominate. Windows last 1, 2 or 4\,s (1\,s only for erpcore, whose trials are shorter than 2\,s, and for surprise, and 1 and
+2\,s for mom), stay within
+their segment and are never padded with zeros. In chbmit, pre-seizure windows are cut backward from the seizure
+onset, so all of them lie within 32\,s of it.
+
+The OpenNeuro metadata archived for our source checks identify mom v1.1.0, photo v1.0.6 and dementia v1.0.9.
+The dementia recordings and participant table are identical in v1.0.9 and the cited v1.0.8.
+The UniEQA release does not specify which OpenNeuro snapshots it used for these three sources.
+
+\suppnote{Data quality rules}
+\label{app:bench-quality}
+
+\paragraph{Signal pipeline.}
+We use a fixed channel list and order for each source and exclude recordings with missing channels.
+For 50, 60 or 100\,Hz, we apply a zero-phase notch filter to the whole recording if the median power ratio
+relative to frequencies 3--8\,Hz away is at least 3 in sampled training recordings. This is the only filter.
+We drop windows with all channels flat for at least 0.1\,s or any channel flat throughout.
+Only ERP CORE is re-referenced, by subtracting the mean of its 30 scalp channels~\cite{kappenman2021erpcore}.
+We retain 120 of HBN's channels E1--E128 after dropping eight that are often constant, 62 channels
+excluding Cz for COG-BCI, the 17 common channels for LEMON and 62 channels for the depression rest dataset.
+
+\paragraph{Source corrections.}
+\begin{itemize}
+\item In bciciv, we exclude three artificial recordings~\cite{bciiv2012}. Matching windows to the official
+  100\,Hz calibration cues revealed reversed UniEQA labels. Lateralized band power supported the official
+  mapping, which we restored.
+\item We label the two vrnf rest periods in recording order (open eyes, then closed eyes). Posterior 8--13\,Hz
+  relative power was higher in the second period for 33 of 34 checked participants. We omit eye-state questions
+  for the participant whose signal showed the reverse pattern.
+\item In photo, the original flash markers distinguish stimulation from rest after the flashes stop.
+\item In gal, we align each window to its own lift in the original WS files. The recorded surface codes and
+  grip-to-load ratios support exchanging the labels silk and sandpaper and retaining suede.
+\item In exo, we read the 320 affected segments at 100\,Hz to correct early starts caused by truncation to 99\,Hz.
+\item For one chbmit participant, we derive 18 bipolar channels by taking electrode differences in 26
+  common-reference segments. Their amplitudes were similar to those of the participant's native bipolar segments.
+\end{itemize}
+
+\paragraph{Question eligibility and participant attributes.}
+We omit training cells with a single answer class because window length would reveal the answer. Scored tasks
+have at least 10 windows per answer in each of validation and test. We merged the LEMON age bins of 55--65
+and 65--70 years after checking test label counts and finding no test participant in the younger bin.
+We hold age and gender constant across each participant's windows. For ordered categories such as age, a bin may contain several windows from one person. The number of participants measures coverage across people.
+
+\suppnote{Controls without EEG}
+\label{app:bench-controls}
+
+The answer prior predicts the most frequent training answer in each cell, giving chance balanced accuracy.
+The pretrained \href{https://huggingface.co/convaiinnovations/laya/tree/aa8c91ca088ec597df95a0d1c76b3063cb2ae5e8}{Laya checkpoint}~\cite{laya_code} reads the question and options zero-shot.
+The shuffled-EEG control supplies the ordinary classifier with another window from the same source and of the same
+duration. Table~\ref{tab:bench-nosignal} compares these controls with the ordinary classifier on matching EEG.
+
+\begin{table*}[htbp]
+\centering
+\caption{Controls without EEG and the ordinary classifier with real EEG, source-balanced means in \% over the scored
+tasks of data version v1.3. The two ordinary-classifier rows are means of three seeds. The answer prior and
+text-only Laya do not depend on a seed.
+Bold marks the highest score in each column.}
+\label{tab:bench-nosignal}
+\EEGJevTableFont
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\cellcolor{EEGJevTableBlue}D1} & \multicolumn{2}{c}{\cellcolor{EEGJevTablePurple}D2} & \multicolumn{2}{c}{\cellcolor{EEGJevTablePurple}D2 joint} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+\EEGJevTableHead \textbf{Scorer} & \textbf{Val} & \textbf{Test} & \textbf{Val} & \textbf{Test} & \textbf{Val} & \textbf{Test} \\
+\midrule
+% >>> GENERATED tab:bench-nosignal (results/paper_v13_20261120/gen_tables_v13.py)
+Ordinary classifier, real EEG & \textbf{64.9} & \textbf{64.2} & \textbf{64.3} & \textbf{62.2} & \textbf{44.4} & \textbf{41.0} \\
+Ordinary classifier, shuffled EEG & 43.7 & 43.8 & 44.5 & 44.5 & 20.8 & 21.1 \\
+Answer prior & 43.5 & 43.5 & 44.4 & 44.4 & 20.8 & 21.4 \\
+Text-only Laya, zero-shot & 43.7 & 43.6 & 44.4 & 44.4 & 19.1 & 19.6 \\
+% <<< GENERATED tab:bench-nosignal
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\suppnote{Training details of EEGJev}
+\label{app:training}
+
+\noindent\emph{Step 1.}\enspace We fine-tuned for 50 epochs and kept the checkpoint with the highest mean validation balanced accuracy over cells.
+
+\noindent\emph{Decision head.}\enspace Over 50 sampling cycles, we sampled sources in proportion to the square root of their question counts and window lengths in proportion to their counts. We weighted questions by inverse answer frequency within each cell and kept both questions from each D2 window together. D1 draws offering two attributes used up to 12 options and omitted the subset and letter augmentations. We used 557,933 T1 training pairs and 64,465 T2 training event groups. Each sampled pair or group contributed one linked view under the same sampling weights. We selected the checkpoint on D1 and D2 validation questions, with up to 300 per task.
+
+\noindent\emph{Act and D3 heads.}\enspace The frozen decision head supplied features to the Act head, which used up to 2,000 D4 pairs per cell for 11 epochs of 788 updates with 64 rows each. Pairs from 15\% of training windows were held out for epoch selection. The D3 branch continued from the trained head for six epochs of 400 updates, with each batch split evenly between D3 questions and a pool of D1 and D2 questions.
+
+\suppnote{Baselines}
+\label{app:baselines}
+
+\paragraph{EEGNet and LaBraM.}
+EEGNet~\cite{eegnet2018} uses the official architecture (revision 4a512e5) in PyTorch. Across three seeds, 134 tasks including three unscored bciciv tasks yielded 402 models, each trained for 500 epochs and selected by validation cross-entropy. LaBraM~\cite{labram2024} uses the official 50-epoch TUAB recipe and an effective batch of 512, or the full training set for four smaller tasks. Selection used validation accuracy. The 113 covered tasks yielded 339 models across three seeds. Validation and test inference used deterministic GPU settings.
+
+\paragraph{Ordinary classifier.}
+Its D3 bin heads use frozen step-1 features and the same D3 training questions as EEGJev's D3 branch. The per-source variants fine-tune one encoder per source on its own D1 labels and follow the same recipe thereafter.
+
+\paragraph{NeuroLM, METIS and LEAF.}
+NeuroLM~\cite{neurolm2024} used five epochs on D1 and D2 without text-only batches, then 300 updates with half D3 questions. All tracks use the final checkpoint. Its three seeds used benchmark windows with the official filter. METIS~\cite{metis2026} received EEG in volts. LEAF~\cite{leaf2025} used its released v1.0 checkpoint in three modes, with no instruction, the question alone, or the question and candidate prototypes.
+
+\suppnote{Compute and parameters}
+\label{app:compute}
+
+The decision-head stage of EEGJev trains 806.8 million parameters, and the model with its frozen CBraMod encoder has
+811.7 million (899.6 million with the 19 per-source encoders), to which the frozen MPNet text encoder (109.5 million)
+is added. The 52 sets of spatial-token hidden layers account for 804,692,000 of the 806,770,979 trainable parameters
+(99.74\%). Their first layer grows with the number of channels and the window length. The
+hidden layers of the ordinary classifier are large for the same reason. Offline evaluation of EEGJev on one CPU thread at
+32-bit precision took 6.8 to 7.6 hours per seed for the same 649,834 D1 and D2 test questions. Across the three runs,
+the average was about 0.04\,s per question, including scoring and writing the results.
+
+\paragraph{Single-question response time.}
+We timed EEGJev and NeuroLM-B on the same 192 binary D1 validation questions about walking transitions (Exo)
+and eye state (LEMON). For each source, we used 32 questions at each window length (1, 2 and 4\,s).
+We tested both models on one Intel Xeon Gold 6126 CPU core (2.60\,GHz), then repeated the comparison on one
+NVIDIA RTX PRO 6000 Blackwell Max-Q GPU. Both models used 32-bit floating point. TensorFloat-32 was disabled on the GPU.
+On each platform, for each of three training seeds, the models answered 12 separate warm-up questions followed by the
+192 timed questions one at a time. We alternated which model answered first. Timing began with the preprocessed EEG
+window in host memory and the question and options available as text. It included question and option encoding and
+scoring for EEGJev, and tokenization, EEG input assembly, generation of five tokens and answer parsing for NeuroLM.
+For the GPU run, we included the input transfer and synchronized the device at both ends of each timed call.
+Model loading, signal acquisition and offline preprocessing took place before timing.
+
+For each model and platform, we pooled 576 timed calls. The 95th percentile was the shortest time by which at least
+95\% of calls had returned an offered option. We assigned infinite time to a response that could not be parsed as an
+offered option. On each platform, EEGJev returned an offered option on all 576 calls and NeuroLM on 554.
+The NeuroLM-to-EEGJev P95 time ratios were 9.31 on the CPU and 2.60 on the GPU. Counting parsing failures at their observed return times
+gave NeuroLM a 95th-percentile response time of 3,664.11\,ms on the CPU and 24.92\,ms on the GPU.
+
+\paragraph{Response modes with the same NeuroLM-B checkpoints.}
+We timed direct option-letter scoring and five-token generation on the same 192 binary validation questions and three checkpoints. Within each device, the two modes shared the preprocessing and timing boundaries above. We used one Intel Xeon Gold 6126 CPU core and one NVIDIA A100 with 40 GB of memory. Inputs used 32-bit precision and TensorFloat-32 was disabled on the GPU. On each device we pooled 576 calls per mode and assigned infinite time to responses that could not be parsed.
+
+\suppnote{Shared and per-source encoders}
+\label{app:persource}
+
+On test D1, EEGNet is 0.7 points above the shared EEGJev
+($-0.6$ to $+2.0$) and the shared ordinary classifier 0.3 above it ($-0.5$ to $+1.1$). On validation, the per-source
+ordinary classifier is the highest model on D1 (66.9\%), and the per-source EEGJev is 1.2 points below EEGNet
+($-2.1$ to $-0.2$). On D4, the per-source EEGJev is 1.3 points above the shared one ($+0.9$ to $+1.6$). On T2 it is
+2.3 points below the shared one on test ($-3.1$ to $-1.5$) and not distinguishable on validation ($-0.1$, $-2.3$ to
+$+2.5$). Under the held-out phrasings its seeds range from 53.7\% to 63.4\% (Table~\ref{tab:d1h}).
+Table~\ref{tab:heldout} compares the two encoder settings on held-out tasks.
+
+\suppnote{Held-out phrasings}
+\label{app:d1h}
+
+Table~\ref{tab:d1h} compares the test D1 questions with the same questions in the two held-out phrasings of each
+attribute, which occur in no training text.
+
+\begin{table*}[htbp]
+\centering
+\caption{Test D1 and D1h source-balanced mean balanced accuracy in \%, seed means, with the range over seeds for
+D1h. EEGNet and LaBraM do not read the question and have no D1h row.}
+\label{tab:d1h}
+\EEGJevTableFont
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\EEGJevTableHead \textbf{Model} & \textbf{D1} & \textbf{D1h (seed range)} & \textbf{Change} \\
+\midrule
+% >>> GENERATED tab:d1h (results/paper_v13_20261120/gen_tables_v13.py)
+\cellcolor{EEGJevTableTeal}EEGJev & 63.8 & 61.7 (59.7--62.9) & $-2.1$ \\
+\cellcolor{EEGJevTableTeal}EEGJev, per-source & 64.1 & 59.8 (53.7--63.4) & $-4.3$ \\
+Ordinary classifier & 64.2 & 64.2 (64.0--64.3) & $+0.0$ \\
+Ordinary, per-source & 64.7 & 64.7 (64.2--65.0) & $+0.0$ \\
+NeuroLM & 58.6 & 55.5 (51.0--58.3) & $-3.1$ \\
+METIS & 43.5 & 42.8 & $-0.8$ \\
+LEAF level 0 & 44.8 & 44.8 & $+0.0$ \\
+LEAF level 1 & 45.0 & 44.9 & $-0.1$ \\
+LEAF level 2 & 44.8 & 44.8 & $-0.0$ \\
+% <<< GENERATED tab:d1h
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\suppnote{Datasets no model has seen}
+\label{app:unseen}
+
+We also asked the frozen models left-or-right-hand motor imagery on two datasets that no model had been trained or
+evaluated on, Weibo2014~\cite{yi2014weibo} with 10 persons and Dreyer2023A~\cite{dreyer2023large} with 60. The task
+itself occurs in bciciv, so EEGJev, the ordinary classifier, EEGNet and LaBraM use their bciciv parts. The new
+recordings are laid out on the 59 bciciv electrodes. Electrodes that a dataset has are copied, and each missing one is
+the mean of its two nearest recorded neighbours on the official bciciv coordinates (18 missing in Weibo2014, 32 in
+Dreyer2023A). LEAF maps the native electrodes with its own table. Windows start at the cue.
+
+EEGJev stays at chance on both datasets (49.6\% to 52.4\%) and is below
+the ordinary classifier in all six conditions, by 2.2 to 7.0 points with intervals that exclude zero. EEGNet reaches
+52.5\% to 57.5\%. LEAF does best on Weibo2014 (63.6\% at level 2 and 2\,s) but is at chance on Dreyer2023A, and
+LaBraM's bciciv models output almost a single class. No model does well. In the bciciv training data only two
+persons imagine left and right hand movements, so this task has little training signal to begin with.
+
+We tested whether a few labelled windows from a new person recover the task. For each person and
+window length, $k$ labelled windows per class calibrate a logistic regression on the frozen features of the model,
+and the person's other windows are scored, with 20 random draws of the labelled windows. With 20 windows per class,
+EEGJev reaches 51.9\% to 60.8\% and the ordinary classifier 55.4\% to 69.9\%.
+We average scores over participants, draws and three seeds.
+
+\suppnote{Fixed options and text controls}
+\label{app:controls}
+
+\paragraph{Fixed EEG and options.}
+We asked two questions about the same window, one for each of two attributes. Both offered the same four to ten
+labels in the same order, with disjoint label sets for the two attributes. All tested pairs were available during
+training. Attribute match required selecting a label of the requested attribute. Answer balanced accuracy required
+selecting the correct label. Uniform choice uses the fraction of the offered labels that belong to the requested
+attribute. Each split had 190 eligible combinations of source, window length, attribute pair and requested
+attribute, with 409,461 validation questions and 380,570 test questions. The source-balanced means across three
+seeds were 99.71\% attribute match and 63.25\% answer balanced accuracy on validation, and 99.70\% and 62.04\% on test
+(Figure~3a).
+
+For the paired score, both attributes had to meet the benchmark's eligibility criteria. The 90 eligible pairing
+conditions yielded 201,963 validation pairs and 187,770 test pairs. A window could contribute to several attribute
+pairs. Both answers were correct on 45.19\% of validation pairs and 44.37\% of test pairs after averaging within each
+condition, within each source and then across sources.
+
+\paragraph{Changes to questions and options.}
+We scored the same D1 windows on validation and test with the frozen models of all three seeds. Scores were
+similar when we re-ran the training phrasings. Table~\ref{tab:controls} reports each change, including the use of
+an untrained task code such as “Task ID: T001”.
+
+\begin{table*}[htbp]
+\centering
+\caption{Question and candidate controls of EEGJev on the 109 D1 tasks. BA is the source-balanced mean balanced
+accuracy in \%, averaged over three seeds. Change is the paired difference to the formal model of the same seed in
+points, with a 95\% interval from a bootstrap over tasks within sources. With letter codes, answers are scored by the
+original classes.}
+\label{tab:controls}
+\setlength{\tabcolsep}{3pt}
+\EEGJevTableFont
+\begin{tabular}{@{}J{121pt}cccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\cellcolor{EEGJevTableTeal}Validation} & \multicolumn{2}{c}{\cellcolor{EEGJevTableOrange}Test} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\EEGJevTableHead \textbf{Condition} & \textbf{D1 BA} & \textbf{Change} & \textbf{D1 BA} & \textbf{Change} \\
+\midrule
+% >>> GENERATED tab:controls (results/paper_v13_20261120/gen_tables_v13.py)
+\textbf{Formal model} & 64.4 & & 63.8 & \\
+Training phrasings, scored again & 64.4 & $0.0$ ($-0.1$, $0.0$) & 63.9 & $0.0$ ($0.0$, $+0.1$) \\
+Held-out phrasing 1 & 61.8 & $-2.6$ ($-3.3$, $-2.0$) & 60.9 & $-2.9$ ($-3.8$, $-2.0$) \\
+Held-out phrasing 2 & 63.2 & $-1.2$ ($-1.6$, $-0.8$) & 62.6 & $-1.3$ ($-1.7$, $-0.9$) \\
+No question & 62.6 & $-1.8$ ($-2.2$, $-1.4$) & 62.5 & $-1.3$ ($-1.7$, $-0.9$) \\
+Candidates rotated & 64.4 & $0.0$ ($0.0$, $0.0$) & 63.8 & $0.0$ ($0.0$, $0.0$) \\
+Question of another task & 51.3 & $-13.1$ ($-14.7$, $-11.5$) & 51.2 & $-12.6$ ($-14.1$, $-11.1$) \\
+Untrained task code & 62.1 & $-2.4$ ($-2.8$, $-1.9$) & 62.0 & $-1.9$ ($-2.4$, $-1.3$) \\
+Letter codes, meaning stated & 43.5 & $-21.0$ ($-22.9$, $-19.1$) & 43.5 & $-20.3$ ($-22.0$, $-18.5$) \\
+Letter codes, meaning not stated & 43.6 & $-20.9$ ($-22.8$, $-19.0$) & 43.5 & $-20.3$ ($-22.1$, $-18.5$) \\
+% <<< GENERATED tab:controls
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\suppnote{Inference rules for known tasks}
+\label{app:knownrules}
+
+Both rules use only saved outputs of the frozen models and apply to tasks whose full answer set was seen in training.
+Both rules were fixed before v1.3 test evaluation and applied to the saved v1.3 validation and test outputs
+without additional fitting.
+
+\paragraph{Full-label check for D4.} For a D4 question, the model first scores the complete answer set of the task,
+that is, the options of the matching D1 question of the same window. If the best of these answers is among the
+offered options, the model answers with it, and otherwise it refuses. Across the same 31 test tasks, the full-label check
+gives group-balanced scores of 65.4\% for EEGJev,
+66.7\% for EEGNet and 65.5\% for the ordinary classifier. The paired difference (EEGJev minus EEGNet) is
+$-1.3$ percentage points (95\% interval $-2.0$ to $-0.7$ from resampling tasks within sources). EEGJev's Act head scores 59.2\%.
+
+\paragraph{Averaging with the ordinary classifier.} For D1 and D2 questions, the log-softmax over the offered options
+of EEGJev and of the ordinary classifier of the same seed are averaged with weight 0.5 each. The weight was fixed at 0.5
+before v1.3 test evaluation. Both models share the step-1 encoder, so part of the gain is the effect of combining
+two output layers.
+
+The averaged D2 answers had a joint score of 42.1\% on the test set.
+
+\suppnote{D3 without the further-trained branch}
+\label{app:d3}
+
+The frozen decision head never saw D3 training questions. Table~\ref{tab:d3joint} compares its D3 answers
+with those of the further-trained branch.
+
+\begin{table*}[htbp]
+\centering
+\caption{D3 answers of the frozen decision head and the further-trained D3 branch. BA is balanced accuracy (\%).
+Dist.\ is mean absolute bin distance.}
+\label{tab:d3joint}
+\setlength{\tabcolsep}{3pt}
+\EEGJevTableFont
+\begin{tabular}{@{}J{137pt}rccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{\cellcolor{EEGJevTableOrange}Test} & \multicolumn{2}{c}{\cellcolor{EEGJevTableTeal}Validation} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+\EEGJevTableHead \textbf{Model} & \textbf{Tasks} & \textbf{BA} & \textbf{minus EEGNet} & \textbf{Dist.} & \textbf{BA} & \textbf{Dist.} \\
+\midrule
+% >>> GENERATED tab:d3joint (results/paper_v13_20261120/gen_tables_v13.py)
+EEGJev, decision head without the D3 branch & 22 & 35.3 & $-7.2$ ($-9.2$, $-5.1$) & 1.23 & 34.1 & 1.28 \\
+EEGJev per-source, decision head without the D3 branch & 22 & 33.7 & $-8.7$ ($-10.4$, $-6.9$) & 1.20 & 34.3 & 1.21 \\
+EEGJev, D3 branch & 22 & 41.5 & $-1.0$ ($-2.8$, $+0.8$) & \textbf{0.80} & \textbf{41.3} & \textbf{0.82} \\
+EEGJev per-source, D3 branch & 22 & \textbf{41.6} & $-0.8$ ($-2.3$, $+0.6$) & 0.82 & 39.6 & 0.84 \\
+% <<< GENERATED tab:d3joint
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\suppnote{External comparison with CBraMod}
+\label{app:external}
+
+EEGJev and CBraMod~\cite{wang2025cbramod} used the same splits from the released CBraMod preprocessing, with
+three seeds and model-specific validation selection. On PhysioNet-MI~\cite{schalk2009eegmmidb,bci2000,pollard2026physionet},
+their test balanced accuracies were 59.3\% and 61.7\%, respectively. On Mumtaz2016~\cite{mumtaz2016mdd,mumtaz2017wavelet},
+they were 93.6\% and 89.3\%. The CBraMod paper reports 10 Mumtaz2016 test participants, while our split had 11.
+EEGJev's gain came mainly from one participant with depression. The CBraMod reruns scored below the published
+five-seed values of 64.2\% and 95.6\%. Mumtaz2016 reports ethics approval and written consent~\cite{mumtaz2017wavelet}.
+The PhysioNet-MI dataset page does not report ethics approval.
+
+\suppnote{Additional results and source data}
+\label{app:figure-scores}
+
+The paired D4 comparisons use common tasks and give 95\% intervals for the shared and per-source Act heads against
+confidence rules and against each other. Scores are averaged over seeds within each task.
+On validation, raising the shared Act head's answer threshold from 0.50 to 0.75 increased the refusal rate on questions
+without a correct option from 52.5\% to 93.1\% and decreased the answer rate on their matched controls from
+64.7\% to 15.6\%. On test, the same change increased refusal from 53.7\% to 94.5\% and decreased the answer rate from 64.7\% to 15.5\% (Supplementary Figure~\ref{fig:supp-d4-threshold}).
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering
+\makeatletter
+\def\@captype{figure}
+\refstepcounter{figure}\label{fig:supp-d4-threshold}
+\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}D4 decisions across answer thresholds.}
+\includegraphics[width=\linewidth]{figures/supp-d4-answer-threshold.pdf}\par
+\addtolength{\abovecaptionskip}{2.45mm}
+\raggedright\@makecaption{\fnum@figure}{\textbf{D4 decisions across answer thresholds.}
+\textbf{a}, Validation. \textbf{b}, Test. Each split covers 31 tasks from 11 sources.
+Rates average matched option sets within tasks, tasks within sources and sources equally.
+Lines give the three-seed means, with shading from the minimum to the maximum across seeds.
+Markers indicate the default threshold of 0.50.}
+\makeatother
+\end{minipage}
+\par\smallskip
+
+LEAF levels 0 and 1 use uncalibrated probabilities for D4 threshold fitting because their calibrated probabilities
+are uniform. LaBraM, NeuroLM and LEAF cover 14 of the 22 D3 tasks. Fixed rules for per-source EEGJev are available
+for T2 only.
+
+The additional comparison with trained T2 readouts covered 3,307 test events, each placed once in each half of a window. On the 13 state-transition tasks, retaining the order of one-second probabilities improved the trained readouts by 1.86 percentage points for EEGNet and 0.99 points for the shared ordinary classifier. On the two tasks with a target in a stimulus stream, the gains were 14.29 and 18.51 points, respectively.
+
+\noindent\begin{minipage}{\linewidth}
+Supplementary Table~\ref{tab:heldout} gives the held-out task scores for Figure~3c,d. The text controls in Figure~3b are reported in Supplementary Table~\ref{tab:controls}.
+
+\par\smallskip
+\begingroup
+\makeatletter
+\def\@captype{table}
+\makeatother
+\centering
+\caption{Held-out tasks, evaluated on the task's validation D1 rows (vrnf eye state at 1, 2 and 4\,s, asym face gender
+at 1\,s). BA in \%, seed means. In training is the full model of the same encoder type on the same rows. The retrained
+models ran on A100 slices. The ordinary classifier, EEGNet and LaBraM have no output for a task removed from
+training.}
+\label{tab:heldout}
+\setlength{\tabcolsep}{2.5pt}
+\EEGJevTableFont
+\begin{tabular}{@{}J{102pt}J{71pt}cccc@{}}
+\toprule
+\EEGJevTableHead \textbf{Held-out task} & \textbf{Model} & \textbf{BA (seeds 0 / 1 / 2)} & \textbf{AUROC} & \shortstack{\textbf{Shuffled}\\\textbf{EEG}} & \shortstack{\textbf{In}\\\textbf{training}} \\
+\midrule
+% >>> GENERATED tab:heldout (results/paper_v13_20261120/gen_tables_v13.py)
+\textbf{vrnf eye state (240 rows)} & \cellcolor{EEGJevTableTeal}EEGJev & 78.9 (80.8 / 76.7 / 79.2) & 0.86 & 48.6 & 83.1 \\
+ & \cellcolor{EEGJevTableTeal}EEGJev, per-source & 81.2 (75.8 / 85.0 / 82.9) & 0.89 & 50.3 & 87.2 \\
+\textbf{asym face gender (3,909 rows)} & \cellcolor{EEGJevTableTeal}EEGJev & 51.7 (60.3 / 48.4 / 46.5) & 0.53 & 49.7 & 82.1 \\
+ & \cellcolor{EEGJevTableTeal}EEGJev, per-source & 47.9 (44.0 / 49.4 / 50.2) & 0.45 & 50.1 & 82.5 \\
+% <<< GENERATED tab:heldout
+\bottomrule
+\end{tabular}
+\par\endgroup
+\end{minipage}
+
+On the three validation tasks it covered, NeuroLM-B had higher error than EEGJev (Supplementary Table~\ref{tab:typed-validation}). For HBN stimulus contrast on test, the mean absolute errors of EEGJev and the training median rule were 32.34 and 32.48 percentage points.
+
+\begin{table}[!htbp]
+\centering
+\caption{Eye-state probabilities and numerical scores on matched validation and test questions.
+Errors average three seeds. EEGNet and the ordinary classifier (EEGJev's encoder) receive the target attribute.
+NeuroLM-B scores option letters and has no HBN input. The training rule uses prevalence or median by source and duration.
+Targets are 0, 1 and 2 load levels or 0, 30, 60 and 100\% contrast. Forecast band counts pool each seed's validation forecasts with $0.70 \leq p < 0.80$.}
+\label{tab:typed-validation}
+\EEGJevTableFont
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\EEGJevTableHead \textbf{Source or target} & \textbf{People} & \textbf{Questions} &
+\textbf{EEGJev} & \textbf{Ordinary} &
+\textbf{EEGNet} & \textbf{NeuroLM-B} & \textbf{Training rule}\\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Validation}}\\
+\rowcolor{EEGJevTableBlue}\multicolumn{8}{@{}l}{\strut\textbf{Binary probability of eyes closed (Brier score)}}\\
+ASYM & 14 & 2,688 & \cellcolor{EEGJevTableTeal}0.137 & \textbf{0.131} & 0.132 & 0.149 & 0.250 \\
+HBN & 15 & 3,105 & \cellcolor{EEGJevTableTeal}0.211 & 0.185 & \textbf{0.181} & n/a & 0.242 \\
+COG-BCI & 4 & 1,152 & \cellcolor{EEGJevTableTeal}\textbf{0.152} & 0.203 & 0.166 & 0.177 & 0.250 \\
+\rowcolor{EEGJevTableTeal}\multicolumn{8}{@{}l}{\strut\textbf{Expected-value score (mean absolute error in load levels or contrast percentage points)}}\\
+COG-BCI load & 4 & 10,368 & \cellcolor{EEGJevTableTeal}0.658 & 0.687 & \textbf{0.638} & 0.702 & 0.667 \\
+HBN contrast & 10 & 1,934 & \cellcolor{EEGJevTableTeal}\textbf{32.40} & 32.79 & 32.41 & n/a & 32.52 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Test}}\\
+\rowcolor{EEGJevTableBlue}\multicolumn{8}{@{}l}{\strut\textbf{Binary probability of eyes closed (Brier score)}}\\
+ASYM & 3 & 576 & \cellcolor{EEGJevTableTeal}0.121 & \textbf{0.096} & 0.112 & 0.135 & 0.250 \\
+HBN & 18 & 3,664 & \cellcolor{EEGJevTableTeal}\textbf{0.195} & 0.197 & 0.204 & n/a & 0.243 \\
+COG-BCI & 4 & 1,152 & \cellcolor{EEGJevTableTeal}0.109 & \textbf{0.095} & 0.125 & 0.115 & 0.250 \\
+\rowcolor{EEGJevTableTeal}\multicolumn{8}{@{}l}{\strut\textbf{Expected-value score (mean absolute error in load levels or contrast percentage points)}}\\
+COG-BCI load & 4 & 10,368 & \cellcolor{EEGJevTableTeal}0.684 & 0.689 & 0.671 & 0.719 & \textbf{0.667} \\
+HBN contrast & 13 & 3,044 & \cellcolor{EEGJevTableTeal}32.34 & 32.53 & \textbf{32.27} & n/a & 32.48 \\
+\bottomrule
+\end{tabular*}
+
+
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\rowcolor{EEGJevTableBlue}\multicolumn{5}{@{}l}{\strut\textbf{EEGJev forecasts of 70--80\% probability of eye closure}}\\
+\textbf{Source} & \textbf{Forecasts} & \textbf{Mean forecast} & \textbf{Training prior} & \textbf{Observed closed}\\
+\midrule
+ASYM & 339 & 75.1\% & 50.0\% & 64.3\% \\
+HBN & 455 & 75.2\% & 53.8\% & 74.7\% \\
+COG-BCI & 200 & 75.1\% & 50.0\% & 83.5\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\FloatBarrier
+\input{supplementary-r4.tex}
+\FloatBarrier
+\input{supplementary-tnsre.tex}
+\FloatBarrier
+\endgroup

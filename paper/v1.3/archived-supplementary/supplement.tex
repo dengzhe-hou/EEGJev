@@ -1,0 +1,32 @@
+% Supplementary Material for the IEEE TNSRE version of EEGJev (9 Dec 2026). Notes 1-15 and Tables 1-12 are the NMI
+% final supplement (Overleaf 6222d57) with wording updates only. Notes 16-17 and Tables 13-15 are added for TNSRE.
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\let\EEGJevPublisherBibStyle\bibliographystyle
+\def\bibliographystyle#1{\EEGJevPublisherBibStyle{eegjev-nature}}
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+\let\bibliographystyle\EEGJevPublisherBibStyle
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{eegjev-review}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tabularx,array,xcolor}
+\usepackage{eegjev-tables}
+\usepackage{longtable,placeins,bookmark}
+\setcitestyle{numbers,square,open={[},close={]}}
+\begin{document}
+\title{Supplementary Material for\\ EEGJev: A System One Decision Model and Benchmark for Question-Guided EEG Decoding}
+\author*[1,2]{\fnm{Dengzhe} \sur{Hou}}\email{dengzhe.hou.a5@tohoku.ac.jp}
+\author[1,2]{\fnm{Kazunori D.} \sur{Yamada}}
+\affil[1]{\orgdiv{Graduate School of Information Sciences}, \orgname{Tohoku~University},~\orgaddress{\city{Sendai},~\country{Japan}}}
+\affil[2]{\orgdiv{Unprecedented-scale Data Analytics Center}, \orgname{Tohoku~University},~\orgaddress{\city{Sendai},~\country{Japan}}}
+\maketitle
+\pdfbookmark[1]{Supplementary Material}{supplementary-material}
+\noindent Figure numbers refer to the main text. Supplementary Notes 1 to 15 and Supplementary Tables 1 to 12 are those of the
+earlier version of this manuscript. Supplementary Note~16 gives the single-attribute scores of all models, and Supplementary
+Note~17 adds sensitivity analyses computed on the saved test outputs.
+\input{supplementary-body.tex}
+\pdfbookmark[1]{References}{references}
+\bibliography{references,refs_draft_benchmark_20261026,refs_draft_related_20261026,refs_paper_20261113}
+\end{document}

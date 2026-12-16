@@ -1,0 +1,144 @@
+\suppnote{Sensitivity analyses}
+\label{app:sensitivity}
+These analyses reuse the frozen test predictions and per-task scores used in Supplementary Note~\ref{app:r4-evaluation} and the split files. Nothing was retrained and no EEG was read. They ran on one CPU core of the c01 node (Slurm job 80606). Intervals resample sources and then participants within each drawn source, 10,000 times, with the row-level code and seed that gave the additional comparisons of Supplementary Table~\ref{tab:r4-source-intervals}. On all participants, this code reproduces the point estimates of Table~I of the main text exactly. Its interval ends differ from those of Table~I by at most 0.07 points for D1 and D4 and 0.38 points for T2, because Table~I replays the registered intervals, which were drawn by a separate implementation with another seed. Each table below comes from the row-level code alone, so differences between its columns reflect only the change in the data.
+
+\paragraph{Participants seen during earlier development.} During development, 32 source--participant combinations of the v1.3 test split were in an internal validation set that selected the training epoch of an earlier refusal head (Supplementary Table~\ref{tab:sens-exposed}). They are 23 people, because dementia and photo share participants. All 32 combinations lie in sources with D1 tasks and 23 lie in sources with D4 tasks. They include every test participant of asym, dementia, gal, mom, sleep, surprise and vrnf. Photo keeps one participant, whose 172 rows leave some reference answers with 1 row, so the remaining tasks come from the 9 sources without exposed participants. Removing their rows kept 66 of 109 D1 tasks and 15 of 31 D4 tasks in 4 sources. A D1 task was kept only if every reference answer still had at least 10 rows. Supplementary Table~\ref{tab:sens-exclusion} gives the comparisons with and without these participants.
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.15\linewidth}rrJ{0.52\linewidth}@{}}
+\caption{Test participants of each source who were in the internal validation set of an earlier refusal head. Test people counts participants of the source's test split, and dementia and photo share ten participants.}\label{tab:sens-exposed}\\
+\toprule
+\EEGJevTableHead \textbf{Source} & \textbf{Test people} & \textbf{Exposed} & \textbf{Participants} \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+asym & 3 & 3 & sub3, sub25, sub67 \\
+dementia & 10 & 10 & sub9, sub22, sub25, sub27, sub57, sub65, sub67, sub70, sub76, sub83 \\
+gal & 1 & 1 & sub5 \\
+mom & 2 & 2 & sub15, sub27 \\
+photo & 10 & 9 & sub9, sub25, sub27, sub57, sub65, sub67, sub70, sub76, sub83 \\
+sleep & 3 & 3 & sub22, sub27, sub67 \\
+surprise & 2 & 2 & sub2, sub31 \\
+vrnf & 2 & 2 & sub17, sub32 \\
+\midrule
+Total & & 32 & 23 distinct people \\
+\end{longtable}
+\endgroup
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{2.5pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.27\linewidth}rrJ{0.2\linewidth}rrJ{0.2\linewidth}@{}}
+\caption{Paired comparisons with all test participants and without the 32 exposed source--participant combinations. Differences are in percentage points with 95\% intervals from 10,000 draws of sources and then participants. D1 uses balanced accuracy and D4 the group-balanced action score. Without the exposed combinations, D1 uses chbmit, cogbci, deprest, dortmund, erpcore, exo, hbn, lemon and vwm, and D4 uses cogbci, erpcore, hbn and vwm.}\label{tab:sens-exclusion}\\
+\toprule
+ & \multicolumn{3}{c}{All participants} & \multicolumn{3}{c}{Without exposed} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\EEGJevTableHead \textbf{Comparison} & \textbf{Src.} & \textbf{Tasks} & \textbf{Difference (95\% CI)} & \textbf{Src.} & \textbf{Tasks} & \textbf{Difference (95\% CI)} \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+\EEGJevTableGroup{7}{D1}
+EEGJev minus EEGNet & 17 & 109 & $-0.69$ ($-3.21$, $+1.78$) & 9 & 66 & $-0.19$ ($-3.52$, $+3.63$) \\
+ordinary minus EEGNet & 17 & 109 & $-0.38$ ($-2.90$, $+2.18$) & 9 & 66 & $+0.87$ ($-2.29$, $+4.50$) \\
+EEGJev minus ordinary & 17 & 109 & $-0.32$ ($-1.91$, $+1.13$) & 9 & 66 & $-1.06$ ($-2.72$, $+0.79$) \\
+LaBraM minus EEGJev & 14 & 96 & $-0.54$ ($-3.30$, $+3.19$) & 7 & 56 & $+1.41$ ($-0.46$, $+3.26$) \\
+NeuroLM-B minus EEGJev & 15 & 99 & $-5.44$ ($-8.33$, $-3.01$) & 8 & 59 & $-5.96$ ($-9.10$, $-3.36$) \\
+\EEGJevTableGroup{7}{D4}
+Act head minus EEGNet threshold & 11 & 31 & $+6.21$ ($+2.25$, $+10.62$) & 4 & 15 & $+8.11$ ($+3.87$, $+12.38$) \\
+Act head minus ordinary threshold & 11 & 31 & $+0.79$ ($-2.92$, $+4.75$) & 4 & 15 & $+1.70$ ($-1.47$, $+4.95$) \\
+Act head minus LaBraM threshold & 9 & 24 & $+0.02$ ($-2.91$, $+2.73$) & 3 & 11 & $+1.50$ ($-1.28$, $+4.08$) \\
+full-label check, EEGJev minus EEGNet & 11 & 31 & $-1.30$ ($-3.34$, $+0.28$) & 4 & 15 & $-0.10$ ($-2.09$, $+2.14$) \\
+\end{longtable}
+\endgroup
+
+\paragraph{Sources with few test participants.} Most UniEQA sources have one to three test participants. We grouped the scored sources by the number of test participants, counting dementia and photo as one pool of ten. Sources with at least 10 are dementia, deprest, dortmund, hbn, lemon, photo and vwm. ERP CORE is the only source with 5 to 9. Sources with 1 to 4 are asym, chbmit, cogbci, exo, gal, mom, sleep, surprise and vrnf. Supplementary Table~\ref{tab:sens-strata-d1} gives each model's D1 score in each group and the paired comparisons, and Supplementary Table~\ref{tab:sens-strata-t2} gives T2. Scores in a group weight its sources equally and each model uses the tasks it covers, so the ranks within a column compare models on slightly different task sets where coverage differs. The paired comparisons use common rows. A group with one source resamples only its participants.
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.26\linewidth}J{0.165\linewidth}J{0.165\linewidth}J{0.165\linewidth}J{0.165\linewidth}@{}}
+\caption{D1 balanced accuracy (\%) by the number of test participants per source. Each score is followed by the model's rank within the column and, when the model covers fewer tasks than the column, by its task count (t). The lower rows give paired differences in percentage points with 95\% intervals from 10,000 draws of sources and participants on the rows both models score.}\label{tab:sens-strata-d1}\\
+\toprule
+\EEGJevTableHead \textbf{Test participants per source} & \textbf{$\geq$10} & \textbf{5--9} & \textbf{1--4} & \textbf{All} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{5}
+\toprule
+\EEGJevTableHead \textbf{Test participants per source} & \textbf{$\geq$10} & \textbf{5--9} & \textbf{1--4} & \textbf{All} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Coverage & 7 sources, 41 tasks & 1 source, 10 tasks & 9 sources, 58 tasks & 17 sources, 109 tasks \\
+\EEGJevTableGroup{5}{Scores (rank)}
+EEGJev & 66.53 (5) & 58.07 (6) & 62.38 (3) & 63.84 (6) \\
+EEGNet & 67.51 (3) & 66.43 (1) & 62.00 (4) & 64.53 (2) \\
+ordinary classifier & 65.88 (6) & 63.64 (3) & 62.86 (1) & 64.15 (4) \\
+LaBraM & 67.85 (2, 34t) & 61.36 (4) & 61.75 (5, 52t) & 64.34 (3, 96t) \\
+NeuroLM-B & 61.82 (7, 34t) & 54.05 (7) & 56.81 (7, 55t) & 58.63 (7, 99t) \\
+EEGJev, per-source encoders & 68.01 (1) & 59.03 (5) & 61.57 (6) & 64.07 (5) \\
+ordinary, per-source encoders & 67.26 (4) & 65.10 (2) & 62.74 (2) & 64.74 (1) \\
+METIS & 45.12 (11) & 45.37 (11) & 42.06 (11) & 43.52 (11) \\
+LEAF level 0 & 46.34 (9, 28t) & 46.93 (8) & 43.26 (10, 49t) & 44.85 (9, 87t) \\
+LEAF level 1 & 46.46 (8, 28t) & 46.78 (10) & 43.43 (8, 49t) & 44.97 (8, 87t) \\
+LEAF level 2 & 46.12 (10, 28t) & 46.89 (9) & 43.36 (9, 49t) & 44.80 (10, 87t) \\
+\EEGJevTableGroup{5}{Paired differences}
+EEGJev minus EEGNet & $-0.98$ ($-5.05$, $+2.97$) & $-8.36$ ($-9.72$, $-5.42$) & $+0.38$ ($-2.62$, $+3.57$) & $-0.69$ ($-3.21$, $+1.78$) \\
+ordinary minus EEGNet & $-1.63$ ($-6.22$, $+2.76$) & $-2.79$ ($-3.95$, $+0.07$) & $+0.86$ ($-1.71$, $+4.15$) & $-0.38$ ($-2.90$, $+2.18$) \\
+EEGJev minus ordinary & $+0.65$ ($-1.25$, $+2.62$) & $-5.57$ ($-7.86$, $-3.76$) & $-0.49$ ($-2.60$, $+1.36$) & $-0.32$ ($-1.91$, $+1.13$) \\
+LaBraM minus EEGJev & $-0.47$ ($-5.97$, $+3.54$) & $+3.29$ ($+1.15$, $+4.36$) & $-1.14$ ($-4.47$, $+4.96$) & $-0.54$ ($-3.30$, $+3.19$) \\
+NeuroLM-B minus EEGJev & $-6.50$ ($-10.63$, $-2.09$) & $-4.02$ ($-5.94$, $-3.38$) & $-4.82$ ($-8.98$, $-1.22$) & $-5.44$ ($-8.33$, $-3.01$) \\
+\end{longtable}
+\endgroup
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.26\linewidth}J{0.165\linewidth}J{0.165\linewidth}J{0.165\linewidth}J{0.165\linewidth}@{}}
+\caption{T2 accuracy (\%) by the number of test participants per source, laid out as Supplementary Table~\ref{tab:sens-strata-d1}. Rules compose the D1 outputs of the named model, and ordered readouts were trained on the T2 labels over time-ordered one-second probabilities. The table uses the 15 tasks with these baselines, as Table~I of the main text does. The 2 photo tasks have EEGJev answers only (EEGJev 80.02\%) and are left out, so the first column is hbn alone. Differences are EEGJev minus the named model.}\label{tab:sens-strata-t2}\\
+\toprule
+\EEGJevTableHead \textbf{Test participants per source} & \textbf{$\geq$10} & \textbf{5--9} & \textbf{1--4} & \textbf{All} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{5}
+\toprule
+\EEGJevTableHead \textbf{Test participants per source} & \textbf{$\geq$10} & \textbf{5--9} & \textbf{1--4} & \textbf{All} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Coverage & 1 source, 2 tasks & 1 source, 1 task & 5 sources, 12 tasks & 7 sources, 15 tasks \\
+\EEGJevTableGroup{5}{Scores (rank)}
+EEGJev & 75.35 (1) & 63.33 (3) & 67.90 (1) & 68.31 (1) \\
+EEGJev own D1 rule & 68.23 (3) & 55.03 (7) & 61.90 (3) & 61.82 (2) \\
+EEGNet rule & 66.31 (4) & 57.67 (4) & 61.70 (4) & 61.78 (3) \\
+ordinary rule & 70.68 (2) & 54.49 (8) & 60.64 (6) & 61.20 (5) \\
+LaBraM rule & -- & 50.27 (9) & 65.16 (2, 6t) & 61.44 (4, 7t) \\
+NeuroLM-B rule & -- & 55.55 (6) & 61.41 (5, 9t) & 60.24 (6, 10t) \\
+METIS rule & 55.02 (6) & 55.80 (5) & 52.72 (10) & 53.49 (9) \\
+LEAF level 0 rule & -- & 46.69 (11) & 50.17 (12, 6t) & 49.30 (12, 7t) \\
+LEAF level 1 rule & -- & 46.04 (12) & 51.46 (11, 6t) & 50.10 (11, 7t) \\
+LEAF level 2 rule & -- & 47.09 (10) & 52.90 (9, 6t) & 51.45 (10, 7t) \\
+EEGNet ordered readout & 56.07 (5) & 65.89 (2) & 57.68 (7) & 58.62 (8) \\
+ordinary ordered readout & 54.17 (7) & 69.46 (1) & 57.35 (8) & 58.62 (7) \\
+\EEGJevTableGroup{5}{EEGJev minus}
+EEGJev own D1 rule & $+7.12$ ($+1.50$, $+12.83$) & $+8.30$ ($-4.17$, $+18.86$) & $+6.01$ ($+0.37$, $+12.76$) & $+6.49$ ($+2.01$, $+11.60$) \\
+EEGNet rule & $+9.05$ ($+4.64$, $+13.48$) & $+5.66$ ($-2.04$, $+14.12$) & $+6.21$ ($-0.55$, $+13.34$) & $+6.53$ ($+1.28$, $+11.86$) \\
+ordinary rule & $+4.67$ ($-0.43$, $+9.97$) & $+8.83$ ($-3.70$, $+21.87$) & $+7.26$ ($+0.18$, $+15.87$) & $+7.12$ ($+1.60$, $+13.73$) \\
+LaBraM rule & -- & $+13.06$ ($+10.03$, $+16.04$) & $+13.50$ ($+4.29$, $+22.39$) & $+13.39$ ($+6.36$, $+20.19$) \\
+NeuroLM-B rule & -- & $+7.78$ ($+0.58$, $+15.80$) & $+10.69$ ($+1.50$, $+19.89$) & $+10.11$ ($+2.47$, $+18.00$) \\
+METIS rule & $+20.34$ ($+12.49$, $+27.66$) & $+7.53$ ($-1.50$, $+16.67$) & $+15.18$ ($+1.25$, $+31.77$) & $+14.83$ ($+4.23$, $+26.98$) \\
+LEAF level 0 rule & -- & $+16.64$ ($+7.68$, $+25.31$) & $+28.49$ ($+15.88$, $+43.33$) & $+25.53$ ($+15.27$, $+39.17$) \\
+LEAF level 1 rule & -- & $+17.28$ ($+5.25$, $+27.16$) & $+27.21$ ($+13.52$, $+44.20$) & $+24.73$ ($+14.05$, $+38.68$) \\
+LEAF level 2 rule & -- & $+16.24$ ($+3.82$, $+27.16$) & $+25.76$ ($+14.11$, $+37.41$) & $+23.38$ ($+13.78$, $+33.87$) \\
+EEGNet ordered readout & $+19.28$ ($+13.22$, $+24.85$) & $-2.56$ ($-13.31$, $+11.36$) & $+10.23$ ($-2.94$, $+29.67$) & $+9.69$ ($-1.50$, $+23.78$) \\
+ordinary ordered readout & $+21.19$ ($+15.32$, $+26.79$) & $-6.13$ ($-19.10$, $+7.29$) & $+10.56$ ($-2.20$, $+29.15$) & $+9.69$ ($-1.77$, $+23.52$) \\
+\end{longtable}
+\endgroup
+
+\paragraph{Two facts checked in the split and scoring code.} The vrnf participant whose posterior 8 to 13\,Hz power fell in the second rest period (sub31, ratio 0.49) has no eye-state questions and belongs to the training split. The vrnf validation participants are sub11, sub20, sub26, sub27 and sub29, and the test participants are sub17 and sub32, so omitting sub31 changes no validation or test question. For the confidence thresholds of the fixed-head baselines (EEGNet, the ordinary classifier and LaBraM, and the confidence-threshold variant of EEGJev), the probability of offered option $k$ is $p_k = \exp(z_k/T) / \sum_{j \in O} \exp(z_j/T)$, where $z$ are the head's logits, $O$ is the set of options offered by the question and $T$ is one temperature fitted by negative log-likelihood on validation D1. The denominator therefore runs over the offered options only, not over every label of the attribute. The model refuses when $\max_k p_k$ is below a threshold chosen on validation D4 to maximize the group-balanced score. In the code, the score files keep logits only for the offered options (\texttt{eeg\_jev/eval\_laya\_bench.py} and \texttt{collect\_labram\_bench.py}), the threshold search is in \texttt{tools/d4\_group\_balanced\_20261105.py} and the frozen scorer applies the rule to the offered logits (\texttt{freeze/score.py}, function \texttt{align}). EEGJev's Act head refuses when its refusal logit exceeds its answer logit.
+

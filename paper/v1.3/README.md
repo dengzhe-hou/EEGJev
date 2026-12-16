@@ -18,6 +18,10 @@
 
 [Task-level test scores](task-level-test-scores.md) gives every scored test task with participant coverage, the uniform and prior references and the scores of EEGJev and all baselines.
 
+[Dataset citations](dataset-citations.bib) collects the 51 BibTeX entries for all 19 EEGJev-Bench v1.3 sources (papers and archive records, including MNE-BIDS as requested by the vrnf dataset authors) and the extra citations from the archived supplementary notes.
+
+[Archived supplementary material](archived-supplementary/README.md) holds the full uncondensed 19-page supplementary PDF and LaTeX sources retained after condensing the manuscript supplement to two pages, including the full D1 model table, D1h and text-control tables, held-out task table, 32 exposed participant IDs, full stratification tables and Supplementary Fig. 1.
+
 | File | Contents |
 | --- | --- |
 | [Fixed-option scores by source and seed](source-data/fixed-options-by-source.csv) | The original Supplementary Table 17. Each split has 13 sources and one source-mean row, with separate attribute selection and answer balanced accuracy. |

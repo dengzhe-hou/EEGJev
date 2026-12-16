@@ -1,0 +1,186 @@
+\FloatBarrier
+\newgeometry{left=15mm,right=15mm,top=18mm,bottom=18mm,includefoot}
+\suppnote{Additional controls and comparisons}
+\label{app:r4-evaluation}
+For selected comparisons, we draw sources with replacement, then draw participants with replacement within
+each selected source. Predictions from the same participant stay together across models and seeds.
+Dementia and photo share participant draws. Each task and source retains its original score definition.
+The accompanying files give the full comparison, per-seed and per-source results.
+
+For the fixed-option controls, we replace the EEG signal with zeros at the input or change the wording
+to one of two registered phrasings held out of training. Both conditions use the original offered options.
+The text-only router receives the question and options and has access to the template registry, including
+the held-out forms. It ranks the labels for the requested attribute by training frequencies pooled across sources
+and durations.
+
+The routed comparisons receive the requested attribute and use the corresponding EEGNet classifier,
+ordinary classification head or training prior. Uniform choice samples independently from the options
+in each question. Attribute match counts choices for the requested attribute. Answer balanced accuracy
+weights the reference classes equally within each task, and the joint score counts pairs with both answers correct.
+
+The additional GPU timings follow Supplementary Note~\ref{app:compute}, with 12 warm-up questions per seed.
+On the same card, NeuroLM-B scores A and B directly or decodes five tokens using the same checkpoints.
+Supplementary Note~6 also reports an earlier comparison of the two NeuroLM-B modes on an A100.
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{1.2pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.34\linewidth}rrr@{}}
+\caption{Source-balanced fixed-option controls. Validation has 409,461 eligible questions and 201,963 eligible pairs from 180 participants across 13 sources. Test has 380,570 eligible questions and 187,770 eligible pairs from 181 participants across 13 sources. EEGJev scores average three seeds.}\label{tab:r4-questions}\\
+\toprule
+\EEGJevTableHead \textbf{Condition} & \textbf{Attribute match (\%)} & \textbf{Answer BA (\%)} & \textbf{Both answers (\%)} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{4}
+\toprule
+\EEGJevTableHead \textbf{Condition} & \textbf{Attribute match (\%)} & \textbf{Answer BA (\%)} & \textbf{Both answers (\%)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\EEGJevTableGroup{4}{Validation}
+EEGJev original & 99.71 & 63.25 & 45.19 \\
+Uniform choice & 49.20 & 20.09 & 4.30 \\
+Text-only template router & 100.00 & 44.02 & 29.75 \\
+zero EEG & 99.51 & 42.83 & 21.57 \\
+held-out phrasing 1 & 94.38 & 58.73 & 37.06 \\
+held-out phrasing 2 & 94.31 & 60.11 & 38.03 \\
+\EEGJevTableGroup{4}{Test}
+EEGJev original & 99.70 & 62.04 & 44.37 \\
+Uniform choice & 49.20 & 20.09 & 4.30 \\
+Routed EEGNet & 100.00 & 63.65 & 49.29 \\
+Routed ordinary head & 100.00 & 62.59 & 47.65 \\
+Routed training prior & 100.00 & 44.04 & 31.28 \\
+Text-only template router & 100.00 & 43.98 & 32.84 \\
+zero EEG & 99.51 & 42.83 & 20.96 \\
+held-out phrasing 1 & 93.88 & 57.59 & 36.39 \\
+held-out phrasing 2 & 94.47 & 58.75 & 37.17 \\
+\end{longtable}
+\endgroup
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{1.2pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.27\linewidth}rrr@{}}
+\caption{Original EEGJev minus each control on the fixed-option test questions. Differences are in percentage points. The 95\% intervals resample sources and participants 10,000 times.}\label{tab:r4-questions-intervals}\\
+\toprule
+\EEGJevTableHead \textbf{Control} & \textbf{Attribute match} & \textbf{Answer BA} & \textbf{Both answers} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{4}
+\toprule
+\EEGJevTableHead \textbf{Control} & \textbf{Attribute match} & \textbf{Answer BA} & \textbf{Both answers} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+zero EEG & $ +0.19$ ($ -0.22$, $ +0.80$) & $ +19.21$ ($ +12.44$, $ +25.89$) & $ +23.41$ ($ +15.11$, $ +31.23$) \\
+held-out phrasing 1 & $ +5.82$ ($ +2.18$, $ +10.28$) & $ +4.44$ ($ +2.45$, $ +6.86$) & $ +7.98$ ($ +3.32$, $ +13.76$) \\
+held-out phrasing 2 & $ +5.23$ ($ +1.99$, $ +9.30$) & $ +3.29$ ($ +1.54$, $ +5.31$) & $ +7.21$ ($ +3.09$, $ +11.58$) \\
+Text-only template router & $ -0.30$ ($ -0.65$, $ -0.05$) & $ +18.06$ ($ +9.69$, $ +24.06$) & $ +11.53$ ($ +0.08$, $ +22.04$) \\
+Routed EEGNet & $ -0.30$ ($ -0.65$, $ -0.05$) & $ -1.61$ ($ -4.67$, $ +1.24$) & $ -4.92$ ($ -8.91$, $ -1.02$) \\
+Routed ordinary head & $ -0.30$ ($ -0.65$, $ -0.05$) & $ -0.55$ ($ -2.60$, $ +1.15$) & $ -3.27$ ($ -6.12$, $ -0.58$) \\
+Uniform choice & $ +50.50$ ($ +49.23$, $ +52.46$) & $ +41.95$ ($ +34.99$, $ +48.41$) & $ +40.07$ ($ +31.71$, $ +48.61$) \\
+\end{longtable}
+\endgroup
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{1.2pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Same-card response time on 192 binary validation questions, each answered by three seeds. We used one NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition in FP32 with TF32 disabled. The 95th percentile is the nearest rank over the 576 calls for each mode. Calls without a valid option count as infinite. The correct rate uses all calls as its denominator.}\label{tab:r4-timing}\\
+\toprule
+\EEGJevTableHead \textbf{Mode} & \textbf{$P_{95}$ (ms)} & \textbf{Valid calls} & \textbf{Valid (\%)} & \textbf{Correct (\%)} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{5}
+\toprule
+\EEGJevTableHead \textbf{Mode} & \textbf{$P_{95}$ (ms)} & \textbf{Valid calls} & \textbf{Valid (\%)} & \textbf{Correct (\%)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+EEGJev & 9.65 & 576 & 100.00 & 85.24 \\
+NeuroLM-B direct & 7.95 & 576 & 100.00 & 69.10 \\
+NeuroLM-B generation & 24.92 & 554 & 96.18 & 66.49 \\
+\end{longtable}
+\endgroup
+
+\begingroup\EEGJevCompactTableFont
+\setlength{\tabcolsep}{1.2pt}
+\setlength{\LTcapwidth}{\linewidth}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}J{0.34\linewidth}rrrrrJ{104pt}@{}}
+\caption{Paired comparisons across the frozen test sources. Scores are percentages and differences are in percentage points. For each interval we drew sources and participants 10,000 times. Refusal comparisons retained 9,998--10,000 draws with complete groups.}\label{tab:r4-source-intervals}\\
+\toprule
+\EEGJevTableHead \textbf{Comparison} & \textbf{Sources} & \textbf{People} & \textbf{Tasks} & \textbf{First} & \textbf{Second} & \textbf{Difference (95\% CI)} \\
+\midrule
+\endfirsthead
+\EEGJevTableContinued{7}
+\toprule
+\EEGJevTableHead \textbf{Comparison} & \textbf{Sources} & \textbf{People} & \textbf{Tasks} & \textbf{First} & \textbf{Second} & \textbf{Difference (95\% CI)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\EEGJevTableGroup{7}{D1}
+EEGJev minus EEGNet & 17 & 217 & 109 & 63.84 & 64.53 & $-0.69$ ($-3.18$, $+1.81$) \\
+ordinary minus EEGNet & 17 & 217 & 109 & 64.15 & 64.53 & $-0.38$ ($-2.88$, $+2.17$) \\
+EEGJev minus ordinary & 17 & 217 & 109 & 63.84 & 64.15 & $-0.32$ ($-1.88$, $+1.12$) \\
+LaBraM minus EEGJev & 14 & 193 & 96 & 64.34 & 64.87 & $-0.54$ ($-3.28$, $+3.24$) \\
+NeuroLM minus EEGJev & 15 & 195 & 99 & 58.63 & 64.07 & $-5.44$ ($-8.28$, $-2.95$) \\
+averaged rule minus EEGNet & 17 & 217 & 109 & 65.24 & 64.53 & $+0.71$ ($-1.72$, $+3.15$) \\
+\EEGJevTableGroup{7}{D2}
+EEGJev minus EEGNet & 10 & 160 & 59 & 61.08 & 63.04 & $-1.96$ ($-5.71$, $+1.75$) \\
+ordinary minus EEGNet & 10 & 160 & 59 & 62.21 & 63.04 & $-0.83$ ($-4.14$, $+2.32$) \\
+averaged rule minus EEGNet & 10 & 160 & 59 & 63.21 & 63.04 & $+0.17$ ($-3.30$, $+3.40$) \\
+\EEGJevTableGroup{7}{D3}
+EEGJev D3 branch minus EEGNet & 6 & 157 & 22 & 41.49 & 42.46 & $-0.97$ ($-4.73$, $+3.44$) \\
+decision head's own D3 minus EEGNet & 6 & 157 & 22 & 35.26 & 42.46 & $-7.20$ ($-11.89$, $-2.94$) \\
+\EEGJevTableGroup{7}{D4}
+Act head minus EEGNet threshold & 11 & 75 & 31 & 59.21 & 53.00 & $+6.21$ ($+2.27$, $+10.59$) \\
+Act head minus ordinary threshold & 11 & 75 & 31 & 59.21 & 58.42 & $+0.79$ ($-2.88$, $+4.74$) \\
+Act head minus LaBraM threshold & 9 & 53 & 24 & 57.88 & 57.87 & $+0.02$ ($-2.93$, $+2.74$) \\
+Act head minus EEGJev own threshold & 11 & 75 & 31 & 59.21 & 54.39 & $+4.82$ ($+1.68$, $+8.44$) \\
+\EEGJevTableGroup{7}{T1}
+EEGJev native minus EEGNet composed & 16 & 217 & 93 & 77.74 & 80.82 & $-3.08$ ($-5.78$, $-0.90$) \\
+EEGJev native minus ordinary composed & 16 & 217 & 93 & 77.74 & 78.88 & $-1.15$ ($-3.50$, $+0.70$) \\
+\EEGJevTableGroup{7}{T2}
+EEGJev native minus EEGNet composed & 7 & 37 & 15 & 68.31 & 61.78 & $+6.53$ ($+1.25$, $+11.91$) \\
+EEGJev native minus its own composition & 7 & 37 & 15 & 68.31 & 61.82 & $+6.49$ ($+2.03$, $+11.70$) \\
+EEGJev native minus per-source ordinary composed & 7 & 37 & 15 & 68.31 & 63.37 & $+4.94$ ($+0.14$, $+10.18$) \\
+\EEGJevTableGroup{7}{D2 joint}
+EEGJev minus EEGNet & 10 & 160 & 41 & 39.34 & 44.18 & $-4.83$ ($-9.58$, $+0.07$) \\
+ordinary minus EEGNet & 10 & 160 & 41 & 41.03 & 44.18 & $-3.15$ ($-7.74$, $+1.25$) \\
+EEGJev and ordinary, averaged minus EEGNet & 10 & 160 & 41 & 42.11 & 44.18 & $-2.06$ ($-6.55$, $+2.49$) \\
+EEGJev and ordinary, averaged minus EEGJev & 10 & 160 & 41 & 42.11 & 39.34 & $+2.77$ ($+1.44$, $+4.28$) \\
+\EEGJevTableGroup{7}{D4 full-label}
+EEGJev full-label minus EEGNet full-label & 11 & 75 & 31 & 65.40 & 66.70 & $-1.30$ ($-3.40$, $+0.28$) \\
+EEGJev full-label minus ordinary full-label & 11 & 75 & 31 & 65.40 & 65.53 & $-0.13$ ($-1.47$, $+1.76$) \\
+\EEGJevTableGroup{7}{T2 matched}
+EEGJev native minus EEGNet ordered readout & 7 & 37 & 15 & 68.31 & 58.62 & $+9.69$ ($-1.55$, $+24.16$) \\
+EEGNet ordered readout minus EEGNet mean readout & 7 & 37 & 15 & 58.62 & 53.21 & $+5.41$ ($-0.63$, $+11.25$) \\
+EEGJev native minus ordinary ordered readout & 7 & 37 & 15 & 68.31 & 58.62 & $+9.69$ ($-1.95$, $+23.89$) \\
+ordinary ordered readout minus ordinary mean readout & 7 & 37 & 15 & 58.62 & 52.63 & $+6.00$ ($-1.06$, $+14.34$) \\
+\EEGJevTableGroup{7}{Additional comparisons}
+D1 EEGJev vs EEGJev per-source & 17 & 217 & 109 & 63.84 & 64.07 & $-0.24$ ($-1.74$, $+1.96$) \\
+D1 Ordinary per-source vs Ordinary & 17 & 217 & 109 & 64.74 & 64.15 & $+0.59$ ($-1.72$, $+1.94$) \\
+D3 EEGJev vs LaBraM & 4 & 135 & 14 & 34.02 & 39.66 & $-5.64$ ($-10.82$, $+0.91$) \\
+D3 EEGJev vs EEGJev without D3 branch & 6 & 157 & 22 & 41.49 & 35.26 & $+6.23$ ($+2.04$, $+11.56$) \\
+D4 EEGJev vs NeuroLM-B & 9 & 53 & 24 & 57.88 & 50.09 & $+7.80$ ($+3.04$, $+13.07$) \\
+D4 EEGJev vs METIS & 11 & 75 & 31 & 59.21 & 50.00 & $+9.21$ ($+4.31$, $+14.40$) \\
+T1 EEGJev vs LaBraM & 13 & 193 & 80 & 78.57 & 77.46 & $+1.11$ ($-2.03$, $+4.58$) \\
+T1 EEGJev vs NeuroLM-B & 14 & 195 & 83 & 77.19 & 70.08 & $+7.11$ ($+4.49$, $+9.73$) \\
+D4 real EEG vs zero EEG & 11 & 75 & 31 & 59.21 & 50.08 & $+9.13$ ($+4.14$, $+14.37$) \\
+D4 zero EEG vs uniform & 11 & 75 & 31 & 50.08 & 50.00 & $+0.08$ ($-0.04$, $+0.23$) \\
+\end{longtable}
+\endgroup
+
+\restoregeometry

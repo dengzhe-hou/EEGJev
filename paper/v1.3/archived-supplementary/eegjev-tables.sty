@@ -1,0 +1,33 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{eegjev-tables}[2026/11/24 EEGJev manuscript tables]
+\RequirePackage{colortbl}
+\definecolor{EEGJevTableHead}{HTML}{EDF1F4}
+\definecolor{EEGJevTableScore}{HTML}{53B1AB}
+\definecolor{EEGJevTableBlue}{HTML}{E2EEF9}
+\definecolor{EEGJevTablePurple}{HTML}{EFE6F7}
+\definecolor{EEGJevTableTeal}{HTML}{DFF3F2}
+\definecolor{EEGJevTableRed}{HTML}{FDE7E5}
+\definecolor{EEGJevTableOrange}{HTML}{FFF4DC}
+
+% Supplementary tables. The class supplies 8 bp table captions.
+\newcommand{\EEGJevTableFont}{\normalfont\fontsize{8.5}{11}\selectfont}
+\newcommand{\EEGJevCompactTableFont}{\normalfont\fontsize{8.5}{10.5}\selectfont}
+% The class's threeparttable wrapper adds its own space below the caption.
+\setlength{\belowcaptionskip}{9pt}
+\AtBeginEnvironment{threeparttable}{\setlength{\belowcaptionskip}{5.75pt}}
+
+% Use the same caption font for longtable and keep its rule 3.5 mm below the text.
+\AtBeginDocument{%
+  \patchcmd{\LT@makecaption}{\reset@font}{\tablecaptionfont}%
+    {}{\PackageError{eegjev-tables}{Cannot set longtable caption font}{Check longtable.sty}}%
+  \patchcmd{\LT@makecaption}{\endgraf\vskip\baselineskip}{\endgraf\vskip3.5mm}%
+    {}{\PackageError{eegjev-tables}{Cannot set longtable caption gap}{Check longtable.sty}}}
+\newcommand{\EEGJevTableContinued}[1]{%
+  \multicolumn{#1}{@{}l@{}}{\tablecaptionfont\bfseries Supplementary Table \thetable\ (continued)}\\[1.15mm]}
+
+\newcolumntype{J}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\EEGJevTableHead}{\rowcolor{EEGJevTableHead}}
+\newcommand{\EEGJevTableGroup}[2]{%
+  \rowcolor{EEGJevTableHead!48}%
+  \multicolumn{#1}{@{}l@{}}{\strut\bfseries #2}\\}
+\newcommand{\EEGJevTableScore}[2]{\cellcolor{EEGJevTableScore!#1}#2}
