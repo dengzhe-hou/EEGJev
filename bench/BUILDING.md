@@ -1,69 +1,56 @@
-# Rebuild EEGJev-Bench v1.3
+# Build EEGJev-Bench v1.3
 
-This guide rebuilds the signal cache from native recordings and the frozen question and window metadata of `1.3-final-20261115`. The available [dataset card](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench) and [data-quality notes](../paper/v1.3/data-quality-v13.md) describe the upstream recordings and corrections.
+This release covers 7 of the paper's 17 scored sources, built directly from provider data. It contains 234 scored tasks across seven tracks, counting D1h separately, and 1,331,330 eligible test questions (80.1% of 1,661,933). The other 12 of the original 19 sources are outside this release. Train, validation and test include answers. Report results as the seven-source subset. The full paper averages use a different set of sources.
+The [19-source catalog](sources_v13.json) documents the original paper. Use the [seven-source catalog](sources_v13_7src.json) for the [automatically approved metadata release](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench).
 
-## Inputs
+For a synthetic CPU check, install the build dependencies and run [the linked demo](examples/rebuild_linked_demo.py) from the repository root with `python -I -B bench/examples/rebuild_linked_demo.py`. It needs no provider files.
 
-1. Obtain the original recordings from their providers at the versions recorded in your benchmark manifest. Preserve the companions of each BrainVision header and EEGLAB file.
-2. Use the corresponding frozen metadata bundle. It needs `MANIFEST.json`, `FROZEN.json`, `metadata/tasks_v13.json`, the `frozen_v13/{train,test}` window and question JSONL files, `new_tracks/data/t1_*.jsonl`, and `new_tracks/validated/T2_*.jsonl` for the desired partition. The original `cache_ref` entries may point to absent caches during a rebuild.
-3. Map each recording ID in that bundle to its native file using a recording recipe. The public source code and synthetic example are available here. Reproducing the paper's exact corpus additionally requires the matching frozen participant assignments, windows, questions, labels, and native recording recipes from the benchmark maintainers.
+## Download and rebuild
 
-The original build retained the accepted short-window recordings and labels for the legacy sources, indexed the additional sources from their native files, applied the frozen person-level split, and generated the linked T1 pairs and validated T2 presentations. Preserve the metadata and its order to keep question IDs, splits, task eligibility, and linked view IDs consistent with saved predictions.
+Use Python 3.11 or later from the [EEGJev repository](https://github.com/dengzhe-hou/EEGJev) root. Sign in on the [dataset page](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench), acknowledge the terms for automatic access, then log in with the same account. Use Linux or WSL on Windows. The assembler creates symbolic links, so keep bundle in place and use a fresh metadata directory.
 
-## Recording recipes
-
-Save a raw configuration with one root per source and the path to a JSONL file of recording recipes. Paths in this configuration are relative to the configuration file or absolute.
-
-```json
-{"roots":{"demo":"native"},"recordings":"recordings.jsonl"}
-```
-
-Every line in `recordings.jsonl` identifies a source and recording ID, and records the reader, file relative to the source root, original sampling rate, and ordered model channels. The reference channels and notch frequencies are the settings fixed for the recording.
-
-```json
-{"source":"demo","recording":"demo-recording","path":"demo.vhdr","reader":"brainvision","fs":250,"channels":["C3","C4"],"reference_channels":[],"notch_hz":[]}
-```
-
-The readers are `brainvision`, `eeglab`, `edf`, `gal_ws`, and `bciciv_mat`. A GAL recipe supplies the original one-based `lift`. Use `channel_map` to map an output channel to an input label or a pair of labels whose difference gives a bipolar channel. The MNE readers convert volts to µV by default; a recipe can supply its recorded `stored_unit_scale`. Native MAT readings use the stored values. Supply `boundaries_s` when the original recording index specifies the discontinuities. Otherwise the readers use native boundary and new-segment annotations when present.
-
-For legacy short windows with `abs_start_s` in the metadata, also supply `segment_start_samples`. This maps the recorded segment IDs to the exact native start samples. The builder adds each window's segment-relative offset before rounding to sample indices. For other short windows and T2, `start_s` is recording-relative.
-
-## Build and read
-
-Install the CPU build requirements with Python 3.11 or later. Run from the repository root.
-
-```sh
+~~~sh
+python -m pip install -U huggingface_hub
+hf auth login
+hf download dengzhe-hou/EEGJev-Bench --repo-type dataset --local-dir bundle
 python -m pip install -r bench/requirements-build.txt
-python -I -B bench/tools/rebuild_v13.py \
-  --metadata-root /path/to/frozen-metadata \
-  --raw-config /path/to/raw.json \
-  --out /path/to/new-v13-corpus --partition train
-python -I -B bench/tools/benchmark_v13.py inspect --root /path/to/new-v13-corpus
-```
+python bundle/assemble.py metadata
+~~~
 
-The `train` partition contains the train and validation splits. Use `test` or `all` with the corresponding authorized inputs. The rebuild applies the native-channel flat and dead-channel checks, recorded reference (including the scalp average for ERP CORE), notch filtering and whole-recording resampling to 200 Hz before windowing and per-channel standardization. Each cache contains float32 arrays. The output is created in a new directory after all requested windows pass validation. `REBUILD.json` records the rebuilt partition and row counts.
+Download signals separately using the table below. Place each source under metadata/native/SOURCE/ as specified by metadata/recordings.jsonl. Preserve .set and .fdt companions and filename case. Keep nested subject directories when unpacking COG-BCI. For ERP CORE put the contents of ERP_CORE_BIDS_Raw_Files directly under erpcore/. For the four OpenNeuro releases use the specified version roots. For LEMON extract the participant archives directly under lemon/ so the first directory is sub-*. The public INDI prefix is s3://fcp-indi/data/Projects/INDI/MPI-LEMON/EEG_MPILMBB_LEMON/EEG_Preprocessed_BIDS_ID/EEG_Preprocessed/. Where included, objects.json covers training and validation only. Use recordings.jsonl for all splits.
 
-The rebuild holds one native recording and its resampled signal in memory at a time. Allow disk space for the output and memory for the largest recording in the selected partition. `BenchmarkV13` reads these arrays with `core_eeg` and `new_eeg`. It uses the same `core_questions` and `new_questions` interfaces as the frozen corpus.
+The flag --test-model-scoring-authorized confirms your decision locally. You do not need to request permission from the maintainers.
 
-## Score final decisions
+~~~sh
+python -I -B bench/tools/rebuild_v13.py --metadata-root metadata --raw-config metadata/raw.json --out corpus --partition all
+python -I -B bench/tools/benchmark_v13.py inspect --root corpus
+~~~
 
-Write predictions as JSONL with one row per question from the reader. Each `prediction_index` is the zero-based position in that question's offered options. For D4, use `null` to decline or an option index to answer. When reproducing a model's D4 result, apply that model's chosen rule to obtain these decisions before running the scorer.
+Train includes validation. D1h is a test-only rephrasing of D1. Keep row order. Use BenchmarkV13.core_questions or new_questions to obtain question_id for each eligible item. Supply one JSON line per prediction in predictions/TRACK.jsonl with question_id and zero-based prediction_index. D4 refusals use JSON null. Separate prediction files from the included answers. Fix model settings on validation before testing.
 
-```sh
-python -I -B bench/tools/benchmark_v13.py score-core \
-  --root /path/to/new-v13-corpus --split val --track D1 \
-  --predictions predictions.jsonl --out d1-score.json
-python -I -B bench/tools/benchmark_v13.py score-new \
-  --root /path/to/new-v13-corpus --split val --track T2 \
-  --predictions temporal-predictions.jsonl --out t2-score.json
-```
+~~~sh
+for t in D1 D1h D2 D3 D4 T1 T2; do
+  case "$t" in T*) cmd=score-new ;; *) cmd=score-core ;; esac
+  python -I -B bench/tools/benchmark_v13.py "$cmd" --track "$t" --split test --test-model-scoring-authorized --root corpus --predictions "predictions/$t.jsonl" --out "scores/$t.json"
+done
+~~~
 
-`score-core` uses the frozen eligible task list for each track. It reports balanced accuracy for D1, D1h, D2 and D3, the original joint D2 score, accuracy and mean bin distance for D3, and the matched-option-group refusal score for D4. Scores average tasks within each source and then weight sources equally. `score-new` averages related views within each pair or event group before averaging over people, tasks and sources. `score-core` consumes final decisions; calibration and threshold fitting use the separately documented model protocol.
+D1, D1h, D2 and D3 report balanced accuracy. D2 adds joint scoring, D3 adds accuracy and bin distance, and D4 scores matched answer and refusal groups. T1 links four views per pair and T2 links two per event. Use the supplied task registry for source-balanced aggregation.
 
-## Run the synthetic example
+## Source terms
 
-```sh
-python -I -B bench/examples/rebuild_linked_demo.py
-```
+[MITNC-1.1](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench/blob/main/LICENSE) (LicenseRef-MITNC-1.1) covers the project's own metadata, questions, phrasings, splits and indexes for the five main-layer sources (cogbci, deprest, dortmund, lemon and vwm) and the assembly script assemble.py. The complete text is in LICENSE at the dataset repository root and in tier_permissive/LICENSE. This license does not restrict anyone from independently obtaining and using the original EEG recordings under provider terms.
 
-The example uses an invented BrainVision recording and the bundled T1/T2 questions. It checks the rebuilt samples through the public reader and scores fixed decisions with expected T1 and T2 means of 0.50 and 1.00.
+The hbn and erpcore adaptations in tier_sharealike_cc_by_sa_4/ are licensed separately under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). MITNC-1.1 and its exclusions do not apply to those adaptations. The same source-specific terms apply to entries in the combined template table. Retain credits, identify changes and share adaptations of those two sources alike. The providers retain their own signal licenses. See the [source citations](https://github.com/dengzhe-hou/EEGJev/blob/main/paper/v1.3/dataset-citations.bib).
+
+| Source | Official release | Credit | Provider terms | Metadata layer |
+|---|---|---|---|---|
+| cogbci | [Zenodo 7413650 v4](https://zenodo.org/records/7413650) | Hinss et al. (COG-BCI v4) | CC BY 4.0 | main |
+| deprest | [ds003478 v1.1.0](https://openneuro.org/datasets/ds003478/versions/1.1.0) | James F. Cavanagh | CC0 | main |
+| dortmund | [ds005385 v1.0.3](https://openneuro.org/datasets/ds005385/versions/1.0.3) | Wascher et al. (Dortmund Vital Study) | CC0 | main |
+| erpcore | [OSF 9f5w7 including ses-N2pc](https://osf.io/9f5w7/) | Kappenman, Farrens, Zhang, Stewart and Luck (ERP CORE) | OSF CC BY 4.0 | share alike |
+| hbn | [ds005505 v1.0.1](https://openneuro.org/datasets/ds005505/versions/1.0.1) | Shirazi et al., Child Mind Institute and HBN-EEG R1 contributors | CC BY-SA 4.0 | share alike |
+| lemon | [INDI MPI-LEMON preprocessed BIDS ID](https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON/downloads/download_EEG.html) | Babayan et al. (2019), FCP-INDI | PDDL 1.0 | main |
+| vwm | [ds003655 v1.0.0](https://openneuro.org/datasets/ds003655/versions/1.0.0) | Pavlov and Kotchoubey | CC0 | main |
+
+For ERP CORE, download the OSF 9f5w7 BIDS raw files including ses-N2pc. The [project](https://erpinfo.org/erp-core) and the N2pc distribution specify BY-SA, which we use for the adapted indexes. HBN uses the public R1 task, eye state, contrast and age groups. Provider filenames include public subject codes and may permit linkage. No clinical phenotype tables are needed.

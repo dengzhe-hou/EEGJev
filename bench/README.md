@@ -1,5 +1,9 @@
 # EEGJev-Bench
 
+The [19-source catalog](sources_v13.json) documents the original paper. Use the [seven-source catalog](sources_v13_7src.json) for the [automatically approved metadata release](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench).
+
+For a synthetic CPU check, install the build dependencies and run [the linked demo](examples/rebuild_linked_demo.py) from the repository root with `python -I -B bench/examples/rebuild_linked_demo.py`. It needs no provider files.
+
 EEGJev-Bench v1.3 includes a corpus reader, native-recording rebuild, and scoring commands for all six question types. See the [rebuild and scoring guide](BUILDING.md) for the frozen metadata contract, raw recording recipes, and the synthetic CPU check. Start with the [one-page reproduction guide](REPRODUCTION.md) and [source catalog](sources_v13.json).
 
 Run the synthetic scoring example from the repository root with NumPy installed.
