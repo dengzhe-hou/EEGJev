@@ -1,0 +1,62 @@
+{
+ "D2": [
+  "asym-task-1s",
+  "vwm-trial_phase-4s"
+ ],
+ "D1": [
+  "bciciv-label-1s",
+  "bciciv-label-2s",
+  "bciciv-label-4s",
+  "gal-state-1s",
+  "gal-state-2s",
+  "hbn-task-4s",
+  "is-state-1s",
+  "is-state-2s",
+  "is-word-1s",
+  "is-word-2s",
+  "photo-eyes-4s",
+  "photo-frequency-1s",
+  "photo-frequency-2s",
+  "photo-frequency-4s",
+  "vwm-trial_phase-4s"
+ ],
+ "D3": [
+  "dementia-age-1s",
+  "dementia-age-2s",
+  "dementia-age-4s"
+ ],
+ "D1h": [
+  "bciciv-label-1s",
+  "bciciv-label-2s",
+  "bciciv-label-4s",
+  "gal-state-1s",
+  "gal-state-2s",
+  "hbn-task-4s",
+  "is-state-1s",
+  "is-state-2s",
+  "is-word-1s",
+  "is-word-2s",
+  "photo-eyes-4s",
+  "photo-frequency-1s",
+  "photo-frequency-2s",
+  "photo-frequency-4s",
+  "vwm-trial_phase-4s"
+ ],
+ "D4": [
+  "bciciv-label-1s",
+  "bciciv-label-2s",
+  "bciciv-label-4s",
+  "gal-state-1s",
+  "gal-state-2s",
+  "hbn-task-4s",
+  "is-state-1s",
+  "is-state-2s",
+  "is-word-1s",
+  "is-word-2s",
+  "photo-eyes-4s",
+  "photo-frequency-1s",
+  "photo-frequency-2s",
+  "photo-frequency-4s",
+  "vwm-trial_phase-4s"
+ ]
+}

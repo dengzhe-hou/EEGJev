@@ -1,0 +1,423 @@
+{
+  "note": "Project-authored training and held-out phrasings.",
+  "attributes": {
+    "age": {
+      "train": [
+        "How old is this person?",
+        "What is this person's age?",
+        "What age does this person have?"
+      ],
+      "heldout": [
+        "How many years old was this participant at the time of recording?",
+        "At what age was this participant recorded?"
+      ]
+    },
+    "arrow_direction": {
+      "train": [
+        "Which way did the central arrow point?",
+        "Did the middle arrow point left or right?",
+        "In which direction did the target arrow point?"
+      ],
+      "heldout": [
+        "Toward which side was the arrow in the centre of the row pointing?",
+        "What direction did the arrow in the middle of the display indicate?"
+      ]
+    },
+    "congruency": {
+      "train": [
+        "Were the flanking arrows congruent or incongruent with the target?",
+        "Did the surrounding arrows point the same way as the middle one?",
+        "Which flanker condition was shown?"
+      ],
+      "heldout": [
+        "Did the distractor arrows agree with the central arrow's direction?",
+        "Were the side arrows pointing like the central one or the opposite way?"
+      ]
+    },
+    "diagnosis": {
+      "train": [
+        "Which clinical group does this person belong to?",
+        "What is this person's diagnosis?",
+        "Which diagnostic group fits this person?"
+      ],
+      "heldout": [
+        "What clinical condition, if any, has this participant been diagnosed with?",
+        "According to the clinical assessment, how is this individual classified?"
+      ]
+    },
+    "emotion": {
+      "train": [
+        "Which facial expression was shown?",
+        "What emotion did the presented face display?",
+        "Which expression was on the face shown?"
+      ],
+      "heldout": [
+        "The participant looked at a face; what emotional expression did it wear?",
+        "Which emotional state was conveyed by the face that the participant viewed?"
+      ]
+    },
+    "eyes": {
+      "train": [
+        "Were the participant's eyes open or closed?",
+        "What was the eye state during this EEG?",
+        "Is this EEG recorded with eyes open or eyes closed?"
+      ],
+      "heldout": [
+        "At the time of this EEG, what were the participant's eyes like?",
+        "How were the participant's eyelids positioned during this EEG?"
+      ]
+    },
+    "face_gender": {
+      "train": [
+        "Was the face shown male or female?",
+        "What was the gender of the presented face?",
+        "Which gender did the face on screen have?"
+      ],
+      "heldout": [
+        "The picture on screen showed a person's face; what was that person's gender?",
+        "Of what gender was the individual whose face appeared in the stimulus?"
+      ]
+    },
+    "face_race": {
+      "train": [
+        "Which group did the presented face belong to?",
+        "Was the face shown a Black face or a White face?",
+        "What was the race category of the face on screen?"
+      ],
+      "heldout": [
+        "What was the racial background of the person whose face was shown?",
+        "In terms of race, how would the face displayed to the participant be classified?"
+      ]
+    },
+    "foreground_contrast": {
+      "train": [
+        "What was the contrast of the flickering foreground disks?",
+        "How strong was the foreground contrast?",
+        "Which foreground contrast level was presented?"
+      ],
+      "heldout": [
+        "How visible were the flickering disks in terms of luminance difference?",
+        "At what intensity did the foreground gratings appear?"
+      ]
+    },
+    "frequency": {
+      "train": [
+        "What was the flash frequency?",
+        "At which frequency was the light flashing?",
+        "Which photic stimulation frequency was used?"
+      ],
+      "heldout": [
+        "How many times per second did the light flash?",
+        "What was the repetition rate of the light stimulation?"
+      ]
+    },
+    "friction": {
+      "train": [
+        "Which surface did the lifted object have?",
+        "What was the friction of the object's surface?",
+        "Which contact surface was on the object?"
+      ],
+      "heldout": [
+        "How slippery was the material the participant gripped?",
+        "What texture covered the part of the object that the fingers touched?"
+      ]
+    },
+    "gender": {
+      "train": [
+        "What is this person's sex?",
+        "Is this person female or male?",
+        "Which sex is recorded for this person?"
+      ],
+      "heldout": [
+        "In the study's demographic information, how is this participant's sex listed?",
+        "What sex does the individual who provided this EEG have?"
+      ]
+    },
+    "label": {
+      "train": [
+        "Which motor imagery class or rest does this EEG show?",
+        "What was the participant imagining, if anything?",
+        "Which mental task matches this EEG?"
+      ],
+      "heldout": [
+        "Which body movement, if any, did the participant mentally rehearse in this EEG?",
+        "What imagined action, or lack of one, does this EEG correspond to?"
+      ]
+    },
+    "matb_level": {
+      "train": [
+        "Which workload level of the MATB scenario was running?",
+        "How demanding was the multi-attribute task battery run?",
+        "What was the load level of the MATB run?"
+      ],
+      "heldout": [
+        "How taxing was the flight-simulation multitasking scenario at this time?",
+        "Which version of the multitask scenario, in terms of challenge, was the participant handling?"
+      ]
+    },
+    "mmse": {
+      "train": [
+        "What is this person's MMSE score?",
+        "How did this person score on the MMSE?",
+        "Which MMSE score did this person obtain?"
+      ],
+      "heldout": [
+        "What result did this participant get on the Mini-Mental State Examination?",
+        "On the MMSE cognitive screening, how many points did this individual reach?"
+      ]
+    },
+    "nback_load": {
+      "train": [
+        "What was the working memory load in this n-back block?",
+        "Which n-back level was the participant doing?",
+        "How many items back did the participant have to compare?"
+      ],
+      "heldout": [
+        "In this block of the digit-matching task, how far back did the comparison reach?",
+        "What memory demand did the current block of the digit task impose?"
+      ]
+    },
+    "nback_target": {
+      "train": [
+        "Was the digit shown a target or a non-target?",
+        "Did the presented digit require a response?",
+        "Was this digit a target in the n-back task?"
+      ],
+      "heldout": [
+        "Should the participant have pressed the key for this digit?",
+        "Did this number match the rule for responding?"
+      ]
+    },
+    "oddball_target": {
+      "train": [
+        "Was the letter shown the target letter of this block?",
+        "Did the presented letter match the target letter?",
+        "Was this letter a target or a non-target?"
+      ],
+      "heldout": [
+        "Was the character on the screen the one the participant was watching for in this block?",
+        "Should this letter have been classified as the block's target?"
+      ]
+    },
+    "response_hand": {
+      "train": [
+        "Which hand was the participant instructed to respond with in this block?",
+        "In this block, which hand was assigned for responses?",
+        "Which response hand applied to this part of the task?"
+      ],
+      "heldout": [
+        "For this block, what hand did the task rules require for answering?",
+        "The instructions for this block named one hand for responding; which hand was that?"
+      ]
+    },
+    "response_outcome": {
+      "train": [
+        "Was the participant's response correct?",
+        "Did the participant answer this trial correctly or incorrectly?",
+        "What was the outcome of the participant's response?"
+      ],
+      "heldout": [
+        "How did the participant's button press turn out on this trial?",
+        "Was the choice made on this trial right or wrong?"
+      ]
+    },
+    "scrambling": {
+      "train": [
+        "Was the picture intact or scrambled?",
+        "Was the image shown as it is or with its parts scrambled?",
+        "Was the presented image a normal picture or a scrambled one?"
+      ],
+      "heldout": [
+        "Were the picture's pieces in their natural arrangement or shuffled?",
+        "Could the image be seen as a whole object, or had it been broken up?"
+      ]
+    },
+    "search_side": {
+      "train": [
+        "On which side of the display was the search target?",
+        "Was the target square in the left or the right half of the display?",
+        "Where was the target of the visual search, left or right?"
+      ],
+      "heldout": [
+        "In which half of the search display did the target appear?",
+        "Was the item to be found to the left or to the right of fixation?"
+      ]
+    },
+    "seizure_presence": {
+      "train": [
+        "Is a seizure happening, or is this the period just before a seizure?",
+        "Does this EEG show a seizure or the time just before one?",
+        "Seizure or pre-seizure period?"
+      ],
+      "heldout": [
+        "Where does this EEG fall relative to the onset of the epileptic episode?",
+        "In relation to the epileptic attack, when was this EEG taken?"
+      ]
+    },
+    "session_part": {
+      "train": [
+        "Was this EEG recorded at the beginning or at the end of the session?",
+        "When in the session was this resting EEG recorded?",
+        "Does this recording come from the start or the end of the session?"
+      ],
+      "heldout": [
+        "At which point of the experimental visit was this rest recording made?",
+        "Relative to the rest of the visit, when was this EEG taken?"
+      ]
+    },
+    "sleep_stage": {
+      "train": [
+        "Which sleep stage is this?",
+        "What stage of sleep does this EEG show?",
+        "Which sleep stage was scored here?"
+      ],
+      "heldout": [
+        "Which vigilance state would a sleep scorer assign to this EEG segment?",
+        "What phase of the sleep cycle, if any, was the person in at this point of the night?"
+      ]
+    },
+    "state": {
+      "train": [
+        "What was the participant's overall state during this EEG?",
+        "Which recording condition does this EEG come from?",
+        "What condition was the participant in during this recording?"
+      ],
+      "heldout": [
+        "Which phase of the study does this EEG segment belong to?",
+        "Under which experimental circumstances was this stretch of EEG obtained?"
+      ]
+    },
+    "stimulus_category": {
+      "train": [
+        "Was the picture a face or a car?",
+        "Which kind of object was shown in the picture?",
+        "Did the image show a face or a car?"
+      ],
+      "heldout": [
+        "Did the photograph depict a human face or a vehicle?",
+        "What was the object category of the image on the screen?"
+      ]
+    },
+    "task": {
+      "train": [
+        "Which task was the participant doing during this EEG?",
+        "What kind of task does this EEG come from?",
+        "During this recording, which task was being performed?"
+      ],
+      "heldout": [
+        "What activity was the participant engaged in while this EEG was recorded?",
+        "Which part of the experimental session was this EEG taken from?"
+      ]
+    },
+    "task_relevance": {
+      "train": [
+        "Was the stimulus relevant to the task?",
+        "Did the item belong to the task-relevant set?",
+        "Was this item task-relevant or task-irrelevant?"
+      ],
+      "heldout": [
+        "Did the participant need to attend to this stimulus to do the task?",
+        "How did this stimulus relate to what the participant was asked to do?"
+      ]
+    },
+    "task_variant": {
+      "train": [
+        "Which version of the surprise task was this?",
+        "Was this the SiB or the SiD task?",
+        "Which task variant was the participant doing?"
+      ],
+      "heldout": [
+        "Of the experiment's alternative versions, which one was being run?",
+        "Which form of the paradigm did the participant complete in this recording?"
+      ]
+    },
+    "transition": {
+      "train": [
+        "Which exoskeleton transition is happening?",
+        "Was the exoskeleton changing from stop to walk or from walk to stop?",
+        "Which state change of the exoskeleton does this EEG cover?"
+      ],
+      "heldout": [
+        "In which direction was the exoskeleton switching its movement at this moment?",
+        "What kind of change in locomotion was the exoskeleton going through at this point?"
+      ]
+    },
+    "trial_phase": {
+      "train": [
+        "Which phase of the trial does this EEG come from?",
+        "What part of the memory trial was happening?",
+        "Which stage of the trial was this?"
+      ],
+      "heldout": [
+        "At what point within the memory trial was this EEG taken?",
+        "Which period of the letter-memory trial does this segment cover?"
+      ]
+    },
+    "trial_type": {
+      "train": [
+        "Which type of trial is this?",
+        "What kind of trial was this?",
+        "Which trial category does this EEG belong to?"
+      ],
+      "heldout": [
+        "How is this trial classified within the experimental design?",
+        "What role did this trial play in the experiment?"
+      ]
+    },
+    "valence": {
+      "train": [
+        "Which kind of feedback was given?",
+        "What type of feedback did the participant receive?",
+        "What feedback condition was the participant in?"
+      ],
+      "heldout": [
+        "Which feedback arrangement was the participant assigned to here?",
+        "How would the feedback the participant got be characterized?"
+      ]
+    },
+    "weight": {
+      "train": [
+        "How heavy was the object being lifted?",
+        "Which object weight was used in this lift?",
+        "What was the weight of the lifted object?"
+      ],
+      "heldout": [
+        "How much mass did the participant pick up in this trial?",
+        "What load did the participant's hand raise during this trial?"
+      ]
+    },
+    "word": {
+      "train": [
+        "Which word was the participant silently saying?",
+        "What word was spoken in inner speech?",
+        "Which word did the participant think silently?"
+      ],
+      "heldout": [
+        "In their head, without speaking aloud, what word was the participant producing?",
+        "Which item from the vocabulary did the participant pronounce only mentally?"
+      ]
+    },
+    "word_category": {
+      "train": [
+        "Which category did the presented word belong to?",
+        "Was the word shown an animal name or not?",
+        "What category was the word on screen?"
+      ],
+      "heldout": [
+        "Considering its meaning, how would the word the participant read be classified?",
+        "The participant read a word; to which semantic group does it belong?"
+      ]
+    },
+    "word_relation": {
+      "train": [
+        "Was the target word related to the word before it?",
+        "Did the two words of this pair belong together in meaning?",
+        "Was this a related or an unrelated word pair?"
+      ],
+      "heldout": [
+        "Did the second word fit with the first one in meaning?",
+        "Were the prime and the following word semantically linked?"
+      ]
+    }
+  }
+}

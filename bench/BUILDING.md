@@ -1,6 +1,6 @@
 # Build EEGJev-Bench v1.3
 
-This release covers 7 of the paper's 17 scored sources, built directly from provider data. It contains 234 scored tasks across seven tracks, counting D1h separately, and 1,331,330 eligible test questions (80.1% of 1,661,933). The other 12 of the original 19 sources are outside this release. Train, validation and test include answers. Report results as the seven-source subset. The full paper averages use a different set of sources.
+This release covers 7 of the paper's 17 scored sources, built directly from provider data. It contains 234 scored tasks across seven tracks, counting D1h separately, and 1,331,330 eligible test questions (80.1% of 1,661,933). For the remaining twelve of the original nineteen sources, use [the local reconstruction guide](LEGACY_REBUILD.md) and [the conversion script](tools/build_legacy_v13.py). Researchers obtain the specified upstream and UniEQA inputs themselves and keep generated metadata local. Train, validation and test include answers. Report results as the seven-source subset. The full paper averages use a different set of sources.
 The [19-source catalog](sources_v13.json) documents the original paper. Use the [seven-source catalog](sources_v13_7src.json) for the [automatically approved metadata release](https://huggingface.co/datasets/dengzhe-hou/EEGJev-Bench).
 
 For a synthetic CPU check, install the build dependencies and run [the linked demo](examples/rebuild_linked_demo.py) from the repository root with `python -I -B bench/examples/rebuild_linked_demo.py`. It needs no provider files.

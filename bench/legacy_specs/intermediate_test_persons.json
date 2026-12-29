@@ -1,0 +1,64 @@
+{
+  "purpose": "Historical project-selected candidate partition used only to preserve line-based question ordering. Final train/val/test membership is in subject_splits.json.",
+  "seed": 20261115,
+  "sources": {
+    "asym": [
+      "sub15",
+      "sub45",
+      "sub50"
+    ],
+    "bciciv": [],
+    "chbmit": [
+      "sub10",
+      "sub11"
+    ],
+    "dementia": [
+      "sub16",
+      "sub27",
+      "sub28",
+      "sub35",
+      "sub40",
+      "sub52",
+      "sub64",
+      "sub68",
+      "sub70",
+      "sub85"
+    ],
+    "exo": [
+      "sub4"
+    ],
+    "gal": [
+      "sub5"
+    ],
+    "is": [],
+    "mom": [
+      "sub14",
+      "sub16"
+    ],
+    "photo": [
+      "sub16",
+      "sub27",
+      "sub28",
+      "sub35",
+      "sub40",
+      "sub52",
+      "sub64",
+      "sub68",
+      "sub70",
+      "sub85"
+    ],
+    "sleep": [
+      "sub14",
+      "sub44",
+      "sub49"
+    ],
+    "surprise": [
+      "sub14",
+      "sub17"
+    ],
+    "vrnf": [
+      "sub17",
+      "sub19"
+    ]
+  }
+}
